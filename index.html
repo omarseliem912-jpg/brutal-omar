@@ -1,475 +1,543 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Omar Seliem: marketing, content and business development. Cairo, Egypt.">
+<title>Cinema Omar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Lalezar&family=Limelight&family=Special+Elite&display=swap">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,600;0,800;0,900;1,300;1,800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
-*{margin:0;padding:0;box-sizing:border-box;}
 :root{
-  --void:#070707;
-  --off:#f5f0e8;
-  --wire:#1e1e1e;
-  --ash:#2e2e2e;
-  --dust:#555;
-  --dim:#999;
-  --cut:#c0392b;
+  --paper:#EFE3C8; --paper2:#E4D3AC; --cream:#F7EEDB;
+  --ink:#1B1410; --ink2:#4A3B2E;
+  --red:#C8261E; --yellow:#F2B705; --teal:#1F6F6B;
+  --screen:#0E0B09; --bulb:#FFD45A;
+  --f-ar:'Lalezar','Tahoma',sans-serif;
+  --f-cond:'Anton','Impact','Arial Narrow',sans-serif;
+  --f-type:'Special Elite','Courier New',monospace;
+  --f-marq:'Limelight','Georgia',serif;
+  color-scheme: light;
 }
-body{background:var(--void);color:var(--off);font-family:'Courier Prime',monospace;overflow-x:hidden;cursor:crosshair;}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-type);font-size:16px;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1500;opacity:.2;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+[dir=rtl]{font-family:var(--f-ar)}
+a{color:inherit}
 
-/* ── HERO ── */
-.id-block{
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  grid-template-rows:1fr auto;
-  position:relative;overflow:hidden;
-}
-.id-bg-lines{
-  position:absolute;inset:0;
-  background-image:repeating-linear-gradient(90deg,transparent,transparent 59px,var(--wire) 59px,var(--wire) 60px);
-  opacity:0.18;pointer-events:none;
-}
-/* left col */
-.id-left{
-  grid-column:1;grid-row:1;
-  display:flex;flex-direction:column;justify-content:center;
-  padding:80px 48px 40px;
-  position:relative;z-index:1;
-  border-right:1px solid var(--wire);
-}
-.id-name{
-  font-family:'Barlow Condensed',sans-serif;
-  font-weight:900;
-  font-size:clamp(90px,14vw,180px);
-  line-height:0.82;letter-spacing:-3px;color:var(--off);
-}
-.id-name .hollow{color:transparent;-webkit-text-stroke:1.5px var(--off);}
-.id-name .cut{color:var(--cut);}
-.id-since{
-  margin-top:32px;
-  font-size:12px;letter-spacing:2px;color:var(--dust);
-  font-style:italic;
-  display:flex;align-items:center;gap:12px;
-}
-.id-since::before{content:'—';color:var(--cut);}
+/* ===== FILM LEADER INTRO ===== */
+.leader{position:fixed;inset:0;z-index:2000;background:#141110;display:grid;place-items:center;align-content:center;gap:24px;
+  animation:leaderOut .45s ease 2.1s forwards;cursor:pointer}
+.leader.gone{display:none}
+.ring{width:min(56vmin,340px);aspect-ratio:1;border-radius:50%;border:4px solid var(--paper);position:relative;display:grid;place-items:center;
+  background:radial-gradient(circle,transparent 0 70%,rgba(239,227,200,.35) 70% 71%,transparent 71%),
+    linear-gradient(var(--paper),var(--paper)) center/2px 100% no-repeat,
+    linear-gradient(var(--paper),var(--paper)) center/100% 2px no-repeat}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(239,227,200,.32) 0 70deg,transparent 70deg);animation:spin .7s linear 3}
+.n{position:absolute;font-family:var(--f-cond);font-size:min(30vmin,190px);line-height:1;color:var(--paper);opacity:0;animation:num .7s linear forwards}
+.n2{animation-delay:.7s}.n1{animation-delay:1.4s}
+.leader p{margin:0;font-family:var(--f-marq);color:var(--paper);letter-spacing:.2em;font-size:.9rem;text-align:center}
+@keyframes num{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes leaderOut{to{opacity:0;visibility:hidden}}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-/* right col */
-.id-right{
-  grid-column:2;grid-row:1;
-  display:flex;flex-direction:column;justify-content:center;
-  padding:80px 48px 40px;
-  position:relative;z-index:1;
-  gap:32px;
-}
-.id-adjectives{
-  font-family:'Barlow Condensed',sans-serif;
-  font-weight:800;
-  font-size:clamp(28px,4vw,48px);
-  line-height:1.15;
-  color:var(--off);
-}
-.id-adjectives .faded{color:var(--dust);font-weight:300;font-style:italic;}
-.id-adjectives .rule{display:block;width:40px;height:3px;background:var(--cut);margin:16px 0;}
-.id-adjectives .smaller{
-  font-size:clamp(20px,3vw,34px);
-  font-weight:300;font-style:italic;color:var(--dim);
-}
+/* ===== MARQUEE NAV ===== */
+.marquee{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--ink);color:var(--bulb);border-bottom:4px solid var(--red)}
+.marquee::before,.marquee::after{content:"";display:block;height:9px;background:radial-gradient(circle,var(--bulb) 0 2.6px,transparent 3.2px) 0 50%/16px 9px repeat-x;animation:chase .9s steps(1) infinite}
+.marquee::after{animation-delay:.45s}
+@keyframes chase{50%{background-position:8px 50%}}
+.marquee .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:6px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.brand b{font-family:var(--f-marq);font-weight:400;font-size:1.25rem;letter-spacing:.08em;color:var(--bulb);text-shadow:0 0 12px rgba(255,212,90,.55)}
+.brand span{font-family:var(--f-ar);font-size:1.25rem;color:var(--paper)}
+.nav{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.nav a{font-family:var(--f-cond);text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;text-decoration:none;color:var(--paper)}
+.nav a:hover{color:var(--bulb)}
+.nav .hot a{color:var(--ink);background:var(--bulb);padding:4px 10px}
 
-.id-callout{
-  border:1px solid var(--wire);
-  padding:24px 28px;
-  position:relative;
+/* ===== HERO POSTER ===== */
+.hero{position:relative;overflow:hidden;background:var(--paper)}
+.hero .rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(200,38,30,.15) 0 5deg,transparent 5deg 10deg);animation:spin 180s linear infinite}
+.hero::after{content:"";position:absolute;top:0;bottom:0;left:30%;width:1px;background:rgba(27,20,16,.35);animation:scratch 7s steps(1) infinite;pointer-events:none}
+@keyframes scratch{0%{left:22%;opacity:.7}10%{opacity:0}30%{left:63%;opacity:.5}38%{opacity:0}66%{left:84%;opacity:.6}74%{opacity:0}}
+.frame{position:relative;margin-block:36px 44px;border:3px solid var(--ink);outline:1px solid var(--ink);outline-offset:7px;text-align:center;
+  padding:clamp(28px,5vw,60px) clamp(14px,4vw,48px) clamp(24px,4vw,40px);
+  background:radial-gradient(rgba(27,20,16,.09) 1px,transparent 1.5px) 0 0/7px 7px, rgba(239,227,200,.82);
+  display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.6vw,18px)}
+.stamp{position:absolute;top:-30px;right:-10px;width:clamp(78px,11vw,112px);aspect-ratio:1;border-radius:50%;border:3px double var(--red);color:var(--red);
+  display:grid;place-items:center;text-align:center;transform:rotate(14deg);background:var(--paper);font-family:var(--f-cond);font-size:clamp(.62rem,1vw,.8rem);letter-spacing:.08em;line-height:1.1}
+.stamp i{font-style:normal;font-family:var(--f-ar);font-size:1.25em;display:block;letter-spacing:0}
+.presents{margin:0}
+.presents [dir=rtl]{display:block;color:var(--red);font-size:clamp(1.3rem,3.2vw,2.2rem);line-height:1.2}
+.presents small{display:block;font-family:var(--f-cond);letter-spacing:.35em;font-size:clamp(.7rem,1.2vw,.9rem)}
+.ribbon{display:inline-block;margin:0;background:var(--ink);color:var(--paper);padding:6px 16px;transform:rotate(-2deg);font-size:clamp(.72rem,1.3vw,.92rem);max-width:100%}
+.ribbon [dir=rtl]{font-size:1.15em;color:var(--bulb)}
+.name-ar{margin:0;white-space:nowrap;font-family:var(--f-ar);font-weight:400;font-size:clamp(3.6rem,19vw,14rem);line-height:.95;color:var(--red);
+  text-shadow:.03em .03em 0 var(--yellow),.06em .06em 0 var(--ink)}
+.name-en{margin:0;font-family:var(--f-cond);font-weight:400;font-size:clamp(2.4rem,8.5vw,6.6rem);line-height:1;letter-spacing:.05em;color:var(--ink);text-shadow:.04em .04em 0 var(--red)}
+.strongest{margin:6px 0 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.strongest [dir=rtl]{font-size:clamp(1.4rem,3vw,2rem);color:var(--teal)}
+.strongest small{font-family:var(--f-cond);letter-spacing:.25em;font-size:.82rem}
+.roles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
+.roles li{font-family:var(--f-cond);text-transform:uppercase;letter-spacing:.06em;font-size:clamp(.95rem,1.8vw,1.3rem);border:2px solid var(--ink);background:var(--yellow);padding:4px 14px;transform:rotate(-1.5deg)}
+.roles li:nth-child(even){transform:rotate(1.5deg);background:var(--red);color:var(--cream)}
+.billing{margin:10px auto 0;max-width:62ch;font-family:var(--f-cond);text-transform:uppercase;font-size:clamp(.66rem,1.05vw,.8rem);letter-spacing:.03em;line-height:1.25;border-top:1px solid var(--ink);padding-top:12px}
+.billing em{font-style:normal;font-size:.72em;letter-spacing:.08em;opacity:.75}
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.btn{font-family:var(--f-cond);text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;text-decoration:none;padding:12px 22px;border:3px solid var(--ink);background:var(--ink);color:var(--bulb);box-shadow:5px 5px 0 var(--red);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--red)}
+.btn.alt{background:var(--paper);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+
+/* ===== FILM STRIP DIVIDER ===== */
+.strip{height:46px;background:var(--ink);position:relative;overflow:hidden}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:9px;
+  background:repeating-linear-gradient(90deg,var(--paper) 0 12px,transparent 12px 26px);opacity:.85}
+.strip::before{top:6px}.strip::after{bottom:6px}
+.strip p{margin:0;position:absolute;inset:0;display:flex;align-items:center;white-space:nowrap;font-family:var(--f-cond);color:var(--bulb);letter-spacing:.3em;font-size:.72rem;animation:slide 30s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ===== SECTION HEADS ===== */
+.head{text-align:center;margin-bottom:clamp(32px,5vw,56px);display:flex;flex-direction:column;align-items:center;gap:4px}
+.head [dir=rtl]{font-size:clamp(2.8rem,7vw,5rem);line-height:1;color:var(--red);text-shadow:3px 3px 0 var(--ink)}
+.head b{font-family:var(--f-marq);font-weight:400;font-size:clamp(1.1rem,2.4vw,1.6rem);letter-spacing:.18em;display:flex;align-items:center;gap:14px}
+.head b::before,.head b::after{content:"✦";color:var(--red);font-size:.7em}
+.head p{margin:8px 0 0;font-size:.92rem;color:var(--ink2);max-width:52ch}
+
+/* ===== NOW SHOWING ===== */
+.showing{padding-block:clamp(64px,9vw,110px)}
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3.6vw,48px)}
+.film{perspective:1400px;transform:rotate(-1.2deg);transition:transform .3s}
+.film:nth-child(3n+2){transform:rotate(1deg)}
+.film:nth-child(3n){transform:rotate(-.4deg)}
+.film:hover,.film:focus-within{transform:rotate(0) translateY(-6px)}
+.card{position:relative;aspect-ratio:2/3;max-width:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.7,.2,1);container-type:inline-size;cursor:pointer;outline:none}
+.card:focus-visible{outline:3px dashed var(--red);outline-offset:8px}
+.film.flipped .card{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:3px solid var(--ink);box-shadow:9px 9px 0 var(--ink)}
+.front{background:var(--c1);color:var(--c3);display:flex;flex-direction:column;align-items:center;text-align:center;padding:6cqw 6cqw 5cqw;gap:1.6cqw}
+.front::before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 42%,var(--c2) 0 5deg,transparent 5deg 10deg);opacity:.16;pointer-events:none}
+.front::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.22) 1px,transparent 1.4px) 0 0/5px 5px;mix-blend-mode:multiply;opacity:.55;pointer-events:none}
+.front>*{position:relative;z-index:1}
+.pre{margin:0;line-height:1.1}
+.pre [dir=rtl]{display:block;font-size:5cqw}
+.pre small{font-family:var(--f-cond);font-size:2.8cqw;letter-spacing:.3em}
+.art{flex:1;min-height:0;width:78cqw;display:block}
+.art svg{width:100%;height:100%;display:block}
+.t-ar{margin:0;font-family:var(--f-ar);font-weight:400;font-size:15cqw;line-height:1;color:var(--c2);text-shadow:.9cqw .9cqw 0 var(--c4)}
+.t-en{margin:0;font-family:var(--f-cond);font-weight:400;font-size:8.6cqw;line-height:1;letter-spacing:.03em}
+.tag{margin:0;font-size:3.5cqw;line-height:1.3;max-width:34ch}
+.bill{margin:1cqw 0 0;font-family:var(--f-cond);text-transform:uppercase;font-size:2.45cqw;line-height:1.15;letter-spacing:.02em;border-top:1px solid currentColor;padding-top:2cqw;opacity:.9}
+.genre{position:absolute;top:7cqw;right:-15cqw;width:56cqw;white-space:nowrap;transform:rotate(40deg);background:var(--c3);color:var(--c1);font-family:var(--f-cond);font-size:2.9cqw;letter-spacing:.12em;padding:1cqw 0;text-align:center;z-index:2}
+.genre [dir=rtl]{font-size:1.15em;letter-spacing:0}
+.l2 .art{order:5}
+.l2 .t-ar{margin-top:3cqw}
+
+.back{transform:rotateY(180deg);background:var(--cream);color:var(--ink);padding:5.5cqw;display:flex;flex-direction:column;gap:3cqw;overflow-y:auto;font-size:clamp(.74rem,3.5cqw,.92rem);line-height:1.5}
+.lc{display:flex;justify-content:space-between;align-items:center;background:var(--c1);color:var(--c3);margin:-5.5cqw -5.5cqw 0;padding:2.4cqw 5.5cqw;font-family:var(--f-cond);letter-spacing:.14em;font-size:3cqw}
+.lc [dir=rtl]{font-size:1.25em;letter-spacing:0}
+.back h4{margin:0;font-family:var(--f-cond);font-weight:400;font-size:8cqw;line-height:1;letter-spacing:.02em}
+.meta{margin:0;font-size:.85em;color:var(--ink2);border-bottom:1px dashed var(--ink2);padding-bottom:2cqw}
+.lbl{display:block;font-family:var(--f-cond);letter-spacing:.16em;color:var(--red);font-size:.85em;margin-bottom:1cqw}
+.back p{margin:0}
+.cast{display:flex;flex-wrap:wrap;gap:1.4cqw;margin:0;padding:0;list-style:none}
+.cast li{border:1px solid var(--ink);padding:.6cqw 2cqw;font-size:.85em}
+.box{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.box div{border-left:3px solid var(--c1);padding-left:2.4cqw}
+.box b{display:block;font-family:var(--f-cond);font-weight:400;font-size:7cqw;line-height:1;color:var(--ink)}
+.box span{font-size:.82em;color:var(--ink2);display:block;line-height:1.3}
+.flipnote{margin-top:auto !important;font-family:var(--f-cond);letter-spacing:.14em;font-size:.8em;color:var(--ink2);text-align:center}
+
+/* ===== INTERMISSION ===== */
+.inter{background:var(--yellow);border-block:3px solid var(--ink);text-align:center;padding-block:22px}
+.inter p{margin:0;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.inter [dir=rtl]{font-size:clamp(1.6rem,3.6vw,2.4rem);color:var(--red)}
+.inter b{font-family:var(--f-marq);font-weight:400;letter-spacing:.2em}
+.inter small{display:block;font-size:.85rem;margin-top:4px}
+
+/* ===== CREDITS ===== */
+.credits{background:var(--screen);color:var(--cream);padding-block:clamp(64px,9vw,110px);
+  background-image:radial-gradient(ellipse at 50% 40%,rgba(255,236,190,.08),transparent 65%)}
+.credits .head [dir=rtl]{color:var(--bulb);text-shadow:3px 3px 0 var(--red)}
+.credits .head p{color:#B9AC93}
+.screen{position:relative;height:min(68vh,540px);overflow:hidden;max-width:820px;margin:0 auto;
+  -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.roll{animation:roll 46s linear infinite}
+.screen:hover .roll,.screen.paused .roll{animation-play-state:paused}
+@keyframes roll{to{transform:translateY(-50%)}}
+.block{padding-block:40px;text-align:center}
+.block .film-by{margin:0 0 6px;font-size:.9rem;color:#B9AC93;letter-spacing:.2em}
+.block .film-name{margin:0 0 36px;font-family:var(--f-marq);font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:.1em;color:var(--bulb)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:10px 0;text-align:left}
+.row dt{text-align:right;font-family:var(--f-cond);text-transform:uppercase;letter-spacing:.18em;color:var(--bulb);font-size:.88rem;padding-top:2px}
+.row dd{margin:0;font-size:.95rem;line-height:1.6}
+.joke{margin:36px 0 0;font-size:.85rem;color:#B9AC93;font-style:italic}
+.ctrl{display:flex;justify-content:center;margin-top:20px}
+.ctrl button{font-family:var(--f-cond);letter-spacing:.16em;background:transparent;color:var(--cream);border:1px solid #6b5f4c;padding:8px 18px;cursor:pointer;font-size:.8rem}
+.ctrl button:hover{border-color:var(--bulb);color:var(--bulb)}
+
+/* ===== AWARDS ===== */
+.awards{padding-block:clamp(64px,9vw,110px);background:var(--paper2);border-bottom:6px double var(--ink)}
+.laurels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.laurel{position:relative;aspect-ratio:1;max-width:260px;width:100%;margin:0 auto;display:grid;place-items:center}
+.laurel svg{position:absolute;inset:0;width:100%;height:100%}
+.laurel div{position:relative;text-align:center;width:48%;display:flex;flex-direction:column;gap:4px;align-items:center}
+.laurel small{font-family:var(--f-cond);letter-spacing:.2em;font-size:.6rem;color:var(--red)}
+.laurel b{font-family:var(--f-cond);font-weight:400;text-transform:uppercase;font-size:clamp(.78rem,1.15vw,.92rem);line-height:1.12}
+.laurel span{font-size:.72rem;color:var(--ink2);line-height:1.25}
+
+/* ===== TICKET ===== */
+.tickets{padding-block:clamp(64px,9vw,110px)}
+.ticket{position:relative;display:grid;grid-template-columns:1fr 150px;max-width:860px;margin:0 auto;background:var(--yellow);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--red);transform:rotate(-.8deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;right:150px;width:30px;height:30px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);transform:translateX(50%)}
+.ticket::before{top:-17px}.ticket::after{bottom:-17px}
+.t-main{padding:clamp(22px,4vw,40px);border-right:3px dashed var(--ink);display:flex;flex-direction:column;gap:16px;min-width:0}
+.t-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.t-top b{font-family:var(--f-cond);font-weight:400;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:.08em;line-height:1}
+.t-top [dir=rtl]{font-size:clamp(1.6rem,3.6vw,2.4rem);color:var(--red);line-height:1}
+.t-main>p{margin:0;max-width:52ch}
+.lines{display:flex;flex-direction:column;gap:2px}
+.line{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dotted var(--ink)}
+.line small{font-family:var(--f-cond);letter-spacing:.16em;font-size:.78rem}
+.line span{overflow-wrap:anywhere;font-size:1rem}
+.line a{text-decoration:none;border-bottom:1px solid}
+.copy{font-family:var(--f-cond);letter-spacing:.12em;font-size:.72rem;background:var(--ink);color:var(--yellow);border:0;padding:6px 10px;cursor:pointer}
+.t-stub{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 10px;text-align:center;gap:14px}
+.t-stub b{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--f-cond);font-weight:400;font-size:2rem;letter-spacing:.14em}
+.t-stub span{font-size:.72rem;line-height:1.35}
+.t-stub i{font-style:normal;font-family:var(--f-ar);font-size:1.3rem;color:var(--red)}
+
+/* ===== THE END ===== */
+.end{background:var(--screen);color:var(--cream);text-align:center;padding-block:clamp(70px,10vw,120px) 28px;
+  background-image:radial-gradient(circle at 50% 45%,rgba(255,236,190,.14),transparent 55%)}
+.end [dir=rtl]{display:block;font-size:clamp(5rem,18vw,12rem);line-height:1;color:var(--cream)}
+.end b{display:block;font-family:var(--f-marq);font-weight:400;letter-spacing:.4em;font-size:clamp(1rem,2.4vw,1.5rem);margin-top:10px;color:var(--bulb)}
+.end small{display:block;margin-top:clamp(48px,7vw,80px);font-size:.75rem;color:#8f846f;letter-spacing:.1em}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:960px){
+  .films{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .laurels{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.id-callout::before{
-  content:'\201C\201C';
-  font-family:'Barlow Condensed',sans-serif;
-  font-weight:900;font-size:48px;
-  color:var(--cut);line-height:1;
-  display:block;margin-bottom:8px;
+@media (max-width:640px){
+  .nav li:not(.hot){display:none}
+  .brand span{display:none}
+  .films{grid-template-columns:minmax(0,1fr);max-width:380px;margin:0 auto}
+  .row{grid-template-columns:1fr;gap:2px;text-align:center}
+  .row dt{text-align:center}
+  .ticket{grid-template-columns:1fr;transform:none}
+  .ticket::before,.ticket::after{display:none}
+  .t-main{border-right:0;border-bottom:3px dashed var(--ink)}
+  .t-stub{flex-direction:row;padding:14px 18px}
+  .t-stub b{writing-mode:horizontal-tb;transform:none;font-size:1.3rem}
+  .line{grid-template-columns:minmax(0,1fr) auto}
+  .line small{grid-column:1/-1}
+  .stamp{top:-26px;right:-4px}
 }
-.id-callout-text{
-  font-family:'Courier Prime',monospace;
-  font-size:12px;font-style:italic;
-  line-height:1.9;color:var(--dim);
+@media (max-width:420px){.laurels{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){
+  .leader{display:none}
+  .hero .rays,.hero::after,.marquee::before,.marquee::after,.strip p{animation:none}
+  .roll{animation:none}
+  .screen{overflow-y:auto}
+  .card{transition:none}
 }
-.id-callout-attr{
-  margin-top:16px;font-size:10px;
-  letter-spacing:3px;text-transform:uppercase;color:var(--ash);
-}
-
-/* bottom stats — span full width */
-.id-bottom{
-  grid-column:1/-1;grid-row:2;
-  display:grid;grid-template-columns:repeat(3,1fr);
-  border-top:1px solid var(--wire);
-  position:relative;z-index:1;
-}
-.id-stat{padding:24px 32px;border-right:1px solid var(--wire);}
-.id-stat:last-child{border-right:none;}
-.id-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:64px;color:var(--off);line-height:1;display:block;}
-.id-num.red{color:var(--cut);}
-.id-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dust);margin-top:4px;}
-
-/* ── MANIFESTO ── */
-.manifesto{padding:80px 48px;border-top:1px solid var(--wire);border-bottom:1px solid var(--wire);background:var(--off);color:var(--void);position:relative;overflow:hidden;}
-.manifesto-watermark{position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:200px;color:rgba(0,0,0,0.04);line-height:1;pointer-events:none;white-space:nowrap;}
-.manifesto-body{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(32px,5vw,60px);line-height:1.1;max-width:80%;position:relative;z-index:1;}
-.manifesto-body .strike{position:relative;color:rgba(0,0,0,0.25);}
-.manifesto-body .strike::after{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:3px;background:var(--void);}
-.manifesto-body .real{color:var(--void);}
-.manifesto-body .accent{color:var(--off);background:var(--void);padding:0 8px;}
-.manifesto-note{margin-top:32px;font-family:'Courier Prime',monospace;font-size:13px;font-style:italic;color:var(--dust);line-height:1.8;max-width:500px;position:relative;z-index:1;}
-
-/* ── THOUGHTS ── */
-.thoughts{background:var(--void);border-bottom:1px solid var(--wire);}
-.thoughts-header{padding:32px 48px;border-bottom:1px solid var(--wire);display:flex;justify-content:space-between;align-items:center;}
-.th-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--dust);}
-.thought-row{display:grid;grid-template-columns:80px 1fr 120px;padding:32px 48px;border-bottom:1px solid var(--wire);align-items:start;transition:background 0.2s;cursor:default;}
-.thought-row:hover{background:var(--wire);}
-.thought-row:last-child{border-bottom:none;}
-.tr-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:48px;color:var(--ash);line-height:1;}
-.tr-text{font-family:'Barlow Condensed',sans-serif;font-weight:300;font-style:italic;font-size:22px;color:var(--dim);line-height:1.5;padding:6px 0;}
-.tr-text strong{color:var(--off);font-weight:600;font-style:normal;}
-.tr-tag{text-align:right;padding-top:10px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ash);}
-.tr-tag.live{color:var(--cut);}
-
-/* ── WORK ── */
-.work{background:var(--off);color:var(--void);border-bottom:1px solid #ccc;}
-.work-header{padding:32px 48px;border-bottom:1px solid #ccc;display:flex;justify-content:space-between;align-items:baseline;}
-.work-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--dust);}
-.work-count{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:48px;color:rgba(0,0,0,0.08);line-height:1;}
-.work-row{display:grid;grid-template-columns:180px 1fr 100px;gap:0;border-bottom:1px solid #ddd;position:relative;transition:background 0.2s;}
-.work-row:last-child{border-bottom:none;}
-.work-row:hover{background:rgba(0,0,0,0.02);}
-.wr-year{padding:32px 24px 32px 48px;border-right:1px solid #ddd;font-size:11px;letter-spacing:1px;color:var(--dust);display:flex;flex-direction:column;justify-content:space-between;}
-.wr-period{line-height:2;}
-.wr-badge{display:inline-block;background:var(--void);color:var(--off);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;margin-top:12px;align-self:flex-start;}
-.wr-badge.now{background:var(--cut);color:var(--off);}
-.wr-badge.ghost{background:transparent;color:#aaa;border:1px solid #ccc;}
-.wr-main{padding:32px 32px;}
-.wr-co{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:42px;letter-spacing:-1px;line-height:1;margin-bottom:8px;display:inline-block;cursor:default;}
-.wr-co.faded{color:#aaa;font-style:italic;}
-.wr-role{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dust);margin-bottom:14px;}
-.wr-desc{font-size:12px;line-height:1.8;color:var(--dust);font-style:italic;max-width:460px;}
-.wr-num{padding:32px 24px;border-left:1px solid #ddd;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:80px;color:rgba(0,0,0,0.05);line-height:1;text-align:right;}
-
-/* ── SKILLS ── */
-.skills{background:var(--void);border-bottom:1px solid var(--wire);padding:64px 48px;}
-.sk-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:48px;}
-.sk-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--dust);}
-.sk-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--wire);}
-.sk-item{background:var(--void);padding:28px 24px;}
-.sk-name{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:1px;color:var(--off);margin-bottom:16px;}
-.sk-bar{height:2px;background:var(--ash);margin-bottom:8px;}
-.sk-fill{height:2px;background:var(--off);width:0;transition:width 1.4s cubic-bezier(0.16,1,0.3,1);}
-.sk-item.wip .sk-fill{background:var(--cut);}
-.sk-meta{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dust);}
-.sk-item.wip .sk-meta{color:var(--cut);}
-
-/* ── CONTACT ── */
-.contact{background:var(--void);padding:0;}
-.contact-inner{display:grid;grid-template-columns:1fr 1fr;min-height:400px;}
-.ct-left{padding:64px 48px;border-right:1px solid var(--wire);display:flex;flex-direction:column;justify-content:space-between;}
-.ct-prompt{font-size:12px;letter-spacing:1px;color:var(--dust);margin-bottom:8px;font-style:italic;}
-.ct-big{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(60px,10vw,120px);line-height:0.85;color:var(--off);letter-spacing:-2px;}
-.ct-big .y{color:var(--cut);}
-.ct-links{display:flex;flex-direction:column;gap:0;}
-.ct-link{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid var(--wire);text-decoration:none;color:var(--dim);font-size:12px;letter-spacing:1px;transition:color 0.2s;}
-.ct-link:last-child{border-bottom:1px solid var(--wire);}
-.ct-link:hover{color:var(--cut);}
-.ct-link-type{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--ash);}
-.ct-right{padding:64px 48px;display:flex;flex-direction:column;justify-content:center;}
-.terminal{font-family:'Courier Prime',monospace;font-size:12px;line-height:2.2;color:var(--dust);}
-.terminal .cmd{color:var(--cut);}
-.terminal .out{color:var(--dim);}
-.terminal .cursor{display:inline-block;width:8px;height:14px;background:var(--cut);vertical-align:middle;animation:blink 1s step-end infinite;}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-
-.footer{padding:16px 48px;border-top:1px solid var(--wire);display:flex;justify-content:space-between;align-items:center;}
-.ft{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ash);}
 </style>
+</head>
+<body>
+
+<!-- FILM LEADER -->
+<div class="leader" id="leader" aria-hidden="true">
+  <div class="ring"><span class="sweep"></span><span class="n n3">3</span><span class="n n2">2</span><span class="n n1">1</span></div>
+  <p>CINEMA OMAR · <span dir="rtl" lang="ar">سينما عمر</span></p>
+</div>
+
+<!-- MARQUEE -->
+<header class="marquee">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>CINEMA OMAR</b><span dir="rtl" lang="ar">سينما عمر</span></a>
+    <ul class="nav">
+      <li><a href="#showing">Now Showing</a></li>
+      <li><a href="#credits">Credits</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li class="hot"><a href="#tickets">Tickets</a></li>
+    </ul>
+  </div>
+</header>
 
 <!-- HERO -->
-<div class="id-block">
-  <div class="id-bg-lines"></div>
-
-  <div class="id-left">
-    <div class="id-name">
-      <div>OM<span class="hollow">AR</span></div>
-      <div><span class="cut">SE</span>LIEM</div>
-    </div>
-    <div class="id-since">Working since age 14. Never stopped.</div>
-  </div>
-
-  <div class="id-right">
-    <div class="id-adjectives">
-      Independent.<br>
-      <span class="faded">Analytical.</span><br>
-      <span class="faded">Always one step ahead.</span>
-      <span class="rule"></span>
-      <span class="smaller">sometimes lost,<br>always moving.</span>
-    </div>
-    <div class="id-callout">
-      <div class="id-callout-text">
-        I'm an overthinker — which sounds like a flaw until you realize it means I've already considered every angle before the meeting starts.
-      </div>
-      <div class="id-callout-attr">— Omar Seliem, on working style</div>
-    </div>
-  </div>
-
-  <div class="id-bottom">
-    <div class="id-stat">
-      <span class="id-num red">14</span>
-      <div class="id-label">Age it started</div>
-    </div>
-    <div class="id-stat">
-      <span class="id-num">3+</span>
-      <div class="id-label">Years in</div>
-    </div>
-    <div class="id-stat">
-      <span class="id-num">∞</span>
-      <div class="id-label">Thoughts/sec</div>
-    </div>
-  </div>
-</div>
-
-<!-- MANIFESTO -->
-<div class="manifesto">
-  <div class="manifesto-watermark">SHAPE</div>
-  <div class="manifesto-body">
-    <span class="strike">Settled.</span><br>
-    <span class="real">Never.</span><br>
-    I can be anything<br>the room <span class="accent">needs</span>.
-  </div>
-  <p class="manifesto-note">
-    Sold glasses at 14. Knocked on ad agency doors while still in school — nobody opened.<br>
-    Got a digital marketing diploma anyway. Joined college, landed Amazon, never looked back.<br>
-    The shape keeps changing. The ambition doesn't.
-  </p>
-</div>
-
-<!-- THOUGHTS -->
-<div class="thoughts">
-  <div class="thoughts-header">
-    <span class="th-label">What runs in the background</span>
-    <span class="th-label">Always</span>
-  </div>
-  <div class="thought-row">
-    <div class="tr-num">01</div>
-    <div class="tr-text"><strong>Worked since 14.</strong> Not because someone told me to — because stillness felt like defeat.</div>
-    <div class="tr-tag live">Core</div>
-  </div>
-  <div class="thought-row">
-    <div class="tr-num">02</div>
-    <div class="tr-text">I <strong>overthink everything</strong>. Every metric, every gap, every thing no one else clocked. It's expensive and worth it.</div>
-    <div class="tr-tag">Feature</div>
-  </div>
-  <div class="thought-row">
-    <div class="tr-num">03</div>
-    <div class="tr-text">Agencies said no while I was still in school. <strong>I got the diploma anyway.</strong> Then I got Amazon.</div>
-    <div class="tr-tag">Chapter</div>
-  </div>
-  <div class="thought-row">
-    <div class="tr-num">04</div>
-    <div class="tr-text">Dark? Yes. But <strong>studio-at-2am dark</strong>. The kind that focuses, not the kind that stops.</div>
-    <div class="tr-tag">Mode</div>
-  </div>
-  <div class="thought-row">
-    <div class="tr-num">05</div>
-    <div class="tr-text">Sometimes lost. But the kind of lost where <strong>you're still moving</strong>. Direction ≠ momentum.</div>
-    <div class="tr-tag live">Now</div>
-  </div>
-</div>
-
-<!-- WORK -->
-<div class="work">
-  <div class="work-header">
-    <span class="work-title">The full timeline — nothing hidden</span>
-    <span class="work-count">04</span>
-  </div>
-
-  <div class="work-row">
-    <div class="wr-year">
-      <div class="wr-period">Oct 2024<br>Present</div>
-      <div class="wr-badge now">Current</div>
-    </div>
-    <div class="wr-main">
-      <div class="wr-co" data-text="Home Hive">Home Hive</div>
-      <div class="wr-role">Operations & Customer Experience Analyst</div>
-      <div class="wr-desc">End-to-end journey ownership. Leading a moderation team. AWB tracking, logistics coordination — resolving problems before they become complaints.</div>
-    </div>
-    <div class="wr-num">I</div>
-  </div>
-
-  <div class="work-row">
-    <div class="wr-year">
-      <div class="wr-period">Aug 2023<br>Sep 2024</div>
-      <div class="wr-badge">Flagship</div>
-    </div>
-    <div class="wr-main">
-      <div class="wr-co" data-text="Amazon">Amazon</div>
-      <div class="wr-role">Regional UX Specialist — Egypt</div>
-      <div class="wr-desc">Analyzed the Egyptian market's purchase behavior. Found friction nobody had named yet. Reduced ticket volume. Root cause investigations with CAP and Quality teams.</div>
-    </div>
-    <div class="wr-num">II</div>
-  </div>
-
-  <div class="work-row" style="background:rgba(0,0,0,0.01);">
-    <div class="wr-year">
-      <div class="wr-period">2019<br>2023</div>
-      <div class="wr-badge ghost">Unwritten</div>
-    </div>
-    <div class="wr-main">
-      <div class="wr-co faded" data-text="The Hustle Years">The Hustle Years</div>
-      <div class="wr-role">Side hustles · Agency rejections · Digital marketing diploma</div>
-      <div class="wr-desc">Knocked on every ad agency door while still in school. None opened. Got a digital marketing diploma at Udacity anyway. Tried everything. Lost sometimes. Kept going. Then college started — and Amazon called.</div>
-    </div>
-    <div class="wr-num" style="color:rgba(0,0,0,0.03);">III</div>
-  </div>
-
-  <div class="work-row">
-    <div class="wr-year">
-      <div class="wr-period">Jul 2016<br>Oct 2019</div>
-      <div class="wr-badge ghost">Origin</div>
-    </div>
-    <div class="wr-main">
-      <div class="wr-co" data-text="El-Adel Eyewear">El-Adel Eyewear</div>
-      <div class="wr-role">Sales Specialist — Age 14</div>
-      <div class="wr-desc">Where it all began. Reading people, closing deals, building loyalty. The foundation everything else was built on.</div>
-    </div>
-    <div class="wr-num">IV</div>
-  </div>
-</div>
-
-<!-- SKILLS -->
-<div class="skills">
-  <div class="sk-header">
-    <span class="sk-label">The tools</span>
-    <span class="sk-label" style="color:var(--cut);">+ 2 more loading</span>
-  </div>
-  <div class="sk-grid">
-    <div class="sk-item">
-      <div class="sk-name">Excel & Pivots</div>
-      <div class="sk-bar"><div class="sk-fill" data-w="90"></div></div>
-      <div class="sk-meta">Advanced</div>
-    </div>
-    <div class="sk-item">
-      <div class="sk-name">KPI Tracking</div>
-      <div class="sk-bar"><div class="sk-fill" data-w="88"></div></div>
-      <div class="sk-meta">Advanced</div>
-    </div>
-    <div class="sk-item">
-      <div class="sk-name">End-to-End CX</div>
-      <div class="sk-bar"><div class="sk-fill" data-w="92"></div></div>
-      <div class="sk-meta">Expert</div>
-    </div>
-    <div class="sk-item">
-      <div class="sk-name">Root Cause Analysis</div>
-      <div class="sk-bar"><div class="sk-fill" data-w="84"></div></div>
-      <div class="sk-meta">Advanced</div>
-    </div>
-    <div class="sk-item">
-      <div class="sk-name">HubSpot CRM</div>
-      <div class="sk-bar"><div class="sk-fill" data-w="75"></div></div>
-      <div class="sk-meta">Proficient</div>
-    </div>
-    <div class="sk-item">
-      <div class="sk-name">Process Optimization</div>
-      <div class="sk-bar"><div class="sk-fill" data-w="85"></div></div>
-      <div class="sk-meta">Advanced</div>
-    </div>
-    <div class="sk-item wip">
-      <div class="sk-name">SQL</div>
-      <div class="sk-bar"><div class="sk-fill" data-w="30"></div></div>
-      <div class="sk-meta">Loading ···</div>
-    </div>
-    <div class="sk-item wip">
-      <div class="sk-name">Power BI</div>
-      <div class="sk-bar"><div class="sk-fill" data-w="25"></div></div>
-      <div class="sk-meta">Loading ···</div>
-    </div>
-    <div class="sk-item">
-      <div class="sk-name">Negotiation</div>
-      <div class="sk-bar"><div class="sk-fill" data-w="76"></div></div>
-      <div class="sk-meta">Proficient</div>
-    </div>
-  </div>
-</div>
-
-<!-- CONTACT -->
-<div class="contact">
-  <div class="contact-inner">
-    <div class="ct-left">
-      <div>
-        <div class="ct-prompt">// initiate contact</div>
-        <div class="ct-big">TALK<br>TO<br><span class="y">ME.</span></div>
-      </div>
-      <div class="ct-links">
-        <a class="ct-link" href="mailto:O.seliem@outlook.com">O.seliem@outlook.com<span class="ct-link-type">Email</span></a>
-        <a class="ct-link" href="https://linkedin.com/in/Omar-Seliem" target="_blank">linkedin / Omar-Seliem<span class="ct-link-type">LinkedIn</span></a>
-        <a class="ct-link" href="tel:+201091453443">+20 109 145 3443<span class="ct-link-type">Phone</span></a>
-      </div>
-    </div>
-    <div class="ct-right">
-      <div class="terminal">
-        <div><span class="cmd">$ whoami</span></div>
-        <div><span class="out">omar_seliem</span></div>
-        <br>
-        <div><span class="cmd">$ status</span></div>
-        <div><span class="out">building. always building.</span></div>
-        <br>
-        <div><span class="cmd">$ location</span></div>
-        <div><span class="out">cairo, egypt // 30.04°N</span></div>
-        <br>
-        <div><span class="cmd">$ education</span></div>
-        <div><span class="out">BBA · Cairo University · 2026</span></div>
+<section class="hero" id="top">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="frame">
+      <div class="stamp" aria-hidden="true"><span><i dir="rtl" lang="ar">القاهرة</i>CAIRO<br>2026</span></div>
+      <p class="presents"><span dir="rtl" lang="ar">★ عمر سليم يقدم ★</span><small>OMAR SELIEM PRESENTS</small></p>
+      <p class="ribbon"><span dir="rtl" lang="ar">لأول مرة على الشاشة</span> — for the first time, worldwide &amp; remote</p>
+      <h1 class="name-ar" dir="rtl" lang="ar">عمر سليم</h1>
+      <p class="name-en">OMAR SELIEM</p>
+      <p class="strongest"><span dir="rtl" lang="ar">في أقوى أدواره</span><small>IN HIS STRONGEST ROLES</small></p>
+      <ul class="roles">
+        <li>Marketing</li><li>Content</li><li>Business Development</li><li>Operations</li><li>Research</li>
+      </ul>
+      <p class="billing">
+        Omar Seliem <em>in</em> a Cairo story <em>· written by</em> Omar Seliem <em>· content for</em> Instagram, TikTok, email &amp; the web
+        <em>· business development at</em> Kennah Stays <em>· operations at</em> Home Hive <em>· research at</em> Amazon Egypt
+        <em>· sales at</em> El-Adel Eyewear <em>· educated at</em> Cairo University <em>· now booking</em> remote roles
+      </p>
+      <div class="cta">
+        <a class="btn" href="#showing">See what's showing ↓</a>
+        <a class="btn alt" href="#tickets">Book a ticket</a>
       </div>
     </div>
   </div>
+</section>
+
+<div class="strip" aria-hidden="true"><p id="stripText"></p></div>
+
+<!-- NOW SHOWING -->
+<section class="showing" id="showing">
+  <div class="wrap">
+    <div class="head">
+      <span dir="rtl" lang="ar">يعرض الآن</span>
+      <b>NOW SHOWING</b>
+      <p>Six features, one career. Tap any poster to flip it and read the lobby card.</p>
+    </div>
+    <div class="films" id="films"></div>
+  </div>
+</section>
+
+<!-- INTERMISSION -->
+<div class="inter">
+  <div class="wrap">
+    <p><span dir="rtl" lang="ar">استراحة</span><b>INTERMISSION</b></p>
+    <small>Grab the popcorn. The credits are next.</small>
+  </div>
 </div>
 
-<div class="footer">
-  <span class="ft">© 2025 Omar Seliem</span>
-  <span class="ft">Shapeshifter · Overthinker · Ambitious</span>
-  <span class="ft">All chaos reserved</span>
-</div>
+<!-- CREDITS -->
+<section class="credits" id="credits">
+  <div class="wrap">
+    <div class="head">
+      <span dir="rtl" lang="ar">التترات</span>
+      <b>THE CREDITS</b>
+      <p>Everyone who worked on this picture. Hover to pause.</p>
+    </div>
+    <div class="screen" id="screen">
+      <div class="roll" id="roll">
+        <div class="block">
+          <p class="film-by">A FILM BY</p>
+          <p class="film-name">OMAR SELIEM</p>
+          <dl>
+            <div class="row"><dt>Screenplay</dt><dd>Copywriting · Social posts · Newsletters · Website copy</dd></div>
+            <div class="row"><dt>Story</dt><dd>Brand storytelling · Campaign planning · Content calendars</dd></div>
+            <div class="row"><dt>Research</dt><dd>Buyer personas · Journey mapping · Market &amp; competitor analysis</dd></div>
+            <div class="row"><dt>Producer</dt><dd>Business development · Lead generation · Negotiation · Partnerships · Pitch decks</dd></div>
+            <div class="row"><dt>Line producer</dt><dd>Team leadership · CX design · Escalations · KPI tracking</dd></div>
+            <div class="row"><dt>Finance</dt><dd>Financial modeling · Growth projections · SWOT</dd></div>
+            <div class="row"><dt>Editing suite</dt><dd>Canva · Mailchimp · Claude · Shopify · HubSpot · Google Workspace · Microsoft Office</dd></div>
+            <div class="row"><dt>Locations</dt><dd>Instagram · TikTok · LinkedIn · Email</dd></div>
+            <div class="row"><dt>Dialogue</dt><dd>Arabic (native) · English (fluent)</dd></div>
+            <div class="row"><dt>Film school</dt><dd>Cairo University — BBA, Marketing minor · 2026</dd></div>
+            <div class="row"><dt>Filmed in</dt><dd>Cairo, Egypt</dd></div>
+          </dl>
+          <p class="joke">No customers were harmed in the making of this career.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl"><button type="button" id="pause">❚❚ PAUSE</button></div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="awards" id="awards">
+  <div class="wrap">
+    <div class="head">
+      <span dir="rtl" lang="ar">الجوائز</span>
+      <b>AWARDS &amp; SELECTIONS</b>
+    </div>
+    <div class="laurels" id="laurels"></div>
+  </div>
+</section>
+
+<!-- TICKETS -->
+<section class="tickets" id="tickets">
+  <div class="wrap">
+    <div class="head">
+      <span dir="rtl" lang="ar">شباك التذاكر</span>
+      <b>BOX OFFICE</b>
+    </div>
+    <div class="ticket">
+      <div class="t-main">
+        <div class="t-top"><b>ADMIT ONE</b><span dir="rtl" lang="ar">تذكرة دخول</span></div>
+        <p>Box office is open for remote marketing, content and business development roles. UK, Gulf and worldwide.</p>
+        <div class="lines">
+          <div class="line"><small>EMAIL</small><span id="v-mail">O.seliem@outlook.com</span><button class="copy" data-copy="v-mail" type="button">COPY</button></div>
+          <div class="line"><small>WHATSAPP</small><span id="v-wa">+20 109 145 3443</span><button class="copy" data-copy="v-wa" type="button">COPY</button></div>
+          <div class="line"><small>LINKEDIN</small><span><a href="https://www.linkedin.com/in/omar-seliem" target="_blank" rel="noopener">linkedin.com/in/omar-seliem</a></span><span></span></div>
+        </div>
+      </div>
+      <div class="t-stub">
+        <b>ADMIT ONE</b>
+        <span>ROW: REMOTE<br>SEAT: ANY TIME ZONE</span>
+        <i dir="rtl" lang="ar">رقم ٠٠١</i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE END -->
+<footer class="end">
+  <div class="wrap">
+    <span dir="rtl" lang="ar">النهاية</span>
+    <b>THE END</b>
+    <small>© 2026 OMAR SELIEM · <span lang="ar" dir="rtl" style="font-size:1.2em">سينما عمر — جميع الحقوق محفوظة</span></small>
+  </div>
+</footer>
 
 <script>
-// skill bar animation
-const fills = document.querySelectorAll('.sk-fill');
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      e.target.style.width = e.target.getAttribute('data-w') + '%';
-      obs.unobserve(e.target);
-    }
-  });
-}, {threshold:0.1});
-fills.forEach(f => obs.observe(f));
+(function(){
+  // Leader: click to skip
+  var leader=document.getElementById('leader');
+  if(leader){leader.addEventListener('click',function(){leader.classList.add('gone')});
+    setTimeout(function(){leader.classList.add('gone')},2700);}
 
-// scramble on company name hover
-const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#%&';
-function scramble(el, original, duration=700){
-  let start = null;
-  let raf;
-  const step = ts => {
-    if(!start) start = ts;
-    const progress = Math.min((ts - start) / duration, 1);
-    let result = '';
-    for(let i = 0; i < original.length; i++){
-      if(i < Math.floor(progress * original.length)){
-        result += original[i];
-      } else {
-        result += original[i] === ' ' ? ' ' : chars[Math.floor(Math.random() * chars.length)];
-      }
-    }
-    el.textContent = result;
-    if(progress < 1) raf = requestAnimationFrame(step);
-    else el.textContent = original;
+  // Film strip text
+  var s='★ NOW SHOWING ★ CINEMA OMAR ★ سينما عمر ★ CAIRO 2026 ★ REMOTE WORLDWIDE ';
+  document.getElementById('stripText').textContent=(s+s+s+s+s+s);
+
+  function star(x,y,k,fill){return '<path transform="translate('+x+' '+y+') scale('+k+')" d="M0-5l1.5 3.4 3.7.4-2.8 2.5.8 3.7L0 3.1-3.2 5l.8-3.7-2.8-2.5 3.7-.4z" fill="'+fill+'"/>'}
+  function hex(cx,cy,r,fill){var p='';for(var i=0;i<6;i++){var a=Math.PI/180*(60*i-90);p+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(2)+' '+(cy+r*Math.sin(a)).toFixed(2)}return '<path d="'+p+'Z" fill="'+fill+'" stroke="var(--c1)" stroke-width="1.6"/>'}
+
+  var art={
+    cup:'<svg viewBox="0 0 100 80"><g fill="none" stroke="var(--c3)" stroke-width="2" stroke-linecap="round"><path d="M44 19c-3-4 3-6 0-11M51 19c-3-4 3-6 0-11M58 19c-3-4 3-6 0-11"/></g><path d="M33 23h34l-2 7H35z" fill="var(--c3)" stroke="var(--c4)" stroke-width="1.5"/><path d="M36.5 30h27l-4.5 45H41z" fill="var(--c2)" stroke="var(--c4)" stroke-width="2"/><path d="M38.2 45h23.6l-1.2 13H39.4z" fill="var(--c3)"/><circle cx="50" cy="51.5" r="4.5" fill="var(--c1)"/>'+star(50,51.5,.6,'var(--c3)')+star(16,30,1.2,'var(--c2)')+star(84,22,1,'var(--c3)')+star(82,58,.8,'var(--c2)')+star(20,62,.7,'var(--c3)')+'</svg>',
+    door:'<svg viewBox="0 0 100 80"><path d="M30 77L12 80h76l-18-3z" fill="var(--c2)" opacity=".55"/><path d="M30 77V36a20 20 0 0 1 40 0v41z" fill="var(--c4)"/><path d="M35 77V37a15 15 0 0 1 30 0v40z" fill="var(--c2)"/><path d="M35 77V37a15 15 0 0 1 6-12v52z" fill="var(--c4)" opacity=".55"/><circle cx="48" cy="58" r="2" fill="var(--c4)"/><path d="M46 77V66h8v11" fill="var(--c4)" opacity=".7"/><g stroke="var(--c3)" stroke-width="2.6" fill="none" stroke-linecap="round"><circle cx="82" cy="20" r="6"/><path d="M82 26v18M82 37h5M82 42h4"/></g>'+star(16,22,1,'var(--c3)')+star(20,48,.7,'var(--c2)')+'</svg>',
+    bars:'<svg viewBox="0 0 100 80"><path d="M10 76h82" stroke="var(--c3)" stroke-width="2"/><g><rect x="16" y="62" width="10" height="14" fill="var(--c3)"/><rect x="30" y="54" width="10" height="22" fill="var(--c2)" opacity=".7"/><rect x="44" y="44" width="10" height="32" fill="var(--c3)"/><rect x="58" y="32" width="10" height="44" fill="var(--c2)" opacity=".7"/><rect x="72" y="18" width="10" height="58" fill="var(--c4)"/></g><path d="M14 56L42 34l12 6L84 10" fill="none" stroke="var(--c4)" stroke-width="3.5" stroke-linejoin="round"/><path d="M76 9l9-1-1 9" fill="none" stroke="var(--c4)" stroke-width="3.5" stroke-linejoin="round"/>'+star(20,16,1.1,'var(--c3)')+star(36,24,.6,'var(--c3)')+'</svg>',
+    hive:'<svg viewBox="0 0 100 80">'+hex(41,24,8,'var(--c2)')+hex(55,24,8,'var(--c4)')+hex(34,36,8,'var(--c4)')+hex(48,36,8,'var(--c2)')+hex(62,36,8,'var(--c2)')+hex(41,48,8,'var(--c2)')+hex(55,48,8,'var(--c4)')+'<g transform="translate(76 63) rotate(-18)"><ellipse cx="-3" cy="-7" rx="5" ry="7" fill="var(--cream,#F7EEDB)" opacity=".9" stroke="var(--c2)" stroke-width="1"/><ellipse cx="5" cy="-7" rx="5" ry="7" fill="var(--cream,#F7EEDB)" opacity=".9" stroke="var(--c2)" stroke-width="1"/><ellipse cx="0" cy="0" rx="10" ry="6.5" fill="var(--c2)"/><path d="M-4-6v12M2-6v12" stroke="var(--c1)" stroke-width="2.4"/><circle cx="10" cy="-1" r="3.6" fill="var(--c2)"/></g><path d="M66 70q-8 4-14-2t-14 0" fill="none" stroke="var(--c2)" stroke-width="1.4" stroke-dasharray="2 3"/></svg>',
+    voice:'<svg viewBox="0 0 100 80"><path d="M16 14h54a7 7 0 0 1 7 7v28a7 7 0 0 1-7 7H38L24 68V56h-8a7 7 0 0 1-7-7V21a7 7 0 0 1 7-7z" fill="var(--c2)"/><g fill="var(--c1)">'+[8,16,24,12,30,20,34,14,26,10,18,6].map(function(h,i){return '<rect x="'+(17+i*4.6)+'" y="'+(35-h/2)+'" width="2.8" height="'+h+'" rx="1.4"/>'}).join('')+'</g><circle cx="84" cy="62" r="9" fill="none" stroke="var(--c3)" stroke-width="2"/><path d="M80 60q0-3 3-3M86 60q0-3 3-3" stroke="var(--c3)" stroke-width="2" fill="none"/>'+star(86,16,1,'var(--c3)')+'</svg>',
+    glasses:'<svg viewBox="0 0 100 80"><g fill="var(--c2)" opacity=".18"><circle cx="33" cy="44" r="14"/><circle cx="67" cy="44" r="14"/></g><g fill="none" stroke="var(--c3)" stroke-width="3.6" stroke-linecap="round"><circle cx="33" cy="44" r="14"/><circle cx="67" cy="44" r="14"/><path d="M47 42q3-5 6 0M19 40L7 33M81 40l12-7"/></g><path d="M25 36l6-5M59 36l6-5" stroke="var(--c3)" stroke-width="2.2" stroke-linecap="round"/>'+star(50,16,1.3,'var(--c4)')+star(18,68,.8,'var(--c3)')+star(84,68,.8,'var(--c3)')+'</svg>'
   };
-  cancelAnimationFrame(raf);
-  requestAnimationFrame(step);
-}
 
-document.querySelectorAll('.wr-co').forEach(el => {
-  const original = el.getAttribute('data-text') || el.textContent;
-  el.addEventListener('mouseenter', () => scramble(el, original));
-});
+  var films=[
+    {k:'cup',l:'l1',c:['#1E5B3A','#F2B705','#F7EEDB','#1B1410'],ar:'الكوب الأخضر',en:'THE GREEN CUP',gAr:'رومانسي',gEn:'ROMANCE',
+     tag:'A brand romance told across four channels.',
+     bill:'Omar Seliem in The Green Cup · a Cairo University production · story &amp; strategy by Omar Seliem · featuring Instagram, TikTok, email and the mobile app',
+     title:'Content Marketing Plan — Starbucks',meta:'Student production · Cairo University',
+     plot:'A full content marketing plan for Starbucks, built from scratch: buyer personas, a customer journey from first awareness to purchase, and a channel-by-channel content calendar across Instagram, TikTok, the mobile app and email. Delivered as a client-ready deck with creative direction, campaign rationale and a KPI framework.',
+     cast:['Buyer personas','Journey mapping','Content calendar','Copywriting','Deck design'],
+     boxL:'Box office targets',box:[['25%','reach, IG &amp; TikTok'],['7%','engagement rate'],['+15%','seasonal drink sales'],['+10%','loyalty sign-ups']]},
+    {k:'door',l:'l2',c:['#C8261E','#F2B705','#FFF4DC','#1B1410'],ar:'الشريك',en:'THE PARTNER',gAr:'دراما',gEn:'DRAMA',
+     tag:'A deal drama: find the owner, close the partnership, split the revenue.',
+     bill:'Omar Seliem in The Partner · a Kennah Stays production · leads, pitches &amp; negotiations by Omar Seliem · filmed on location in Cairo &amp; the Red Sea',
+     title:'Kennah Stays — Business Development',meta:'Kennah Stays · Cairo · Sept 2026 — now showing',
+     plot:'I bring property owners into revenue-share partnerships: they hand their units to Kennah, we run them and generate the revenue, and both sides split it. I generate the leads, pitch the model and negotiate the deals through to a signed partnership, including a 15-key resort portfolio pitch for Orascom Development in Makadi Heights.',
+     cast:['Lead generation','Owner outreach','Negotiation','Partnership deals','Pitch decks','Proposals'],
+     boxL:'Box office',box:[['15 keys','resort pitch, Orascom'],['Rev-share','owner partnership model']]},
+    {k:'bars',l:'l1',c:['#1D3D8F','#F7EEDB','#F7EEDB','#C8261E'],ar:'٢٢ مليار',en:'22 BILLION',gAr:'ملحمة',gEn:'EPIC',
+     tag:'An epic of growth: one company, seven new markets, five years.',
+     bill:'Omar Seliem in 22 Billion · a Cairo University production · strategy by Omar Seliem · with Juhayna Food Industries · shot across Africa &amp; the Gulf',
+     title:'Five-Year Plan — Juhayna Food Industries',meta:'Student production · Cairo University',
+     plot:'A five-year marketing plan for Juhayna: grow revenue from EGP 11B to EGP 22B at a 14% CAGR, expand in phases into five African markets and two Gulf states, and take e-commerce from 3% to 15% of sales. Backed by SWOT, competitor analysis and full financial projections.',
+     cast:['Market expansion','Financial modeling','SWOT','Competitor analysis'],
+     boxL:'Box office targets',box:[['EGP 22B','revenue goal'],['14%','CAGR'],['7','new markets'],['3→15%','e-commerce share']]},
+    {k:'hive',l:'l2',c:['#F2B705','#1B1410','#1B1410','#C8261E'],ar:'الخلية',en:'THE HIVE',gAr:'إثارة',gEn:'THRILLER',
+     tag:'One store, one team, and a delivery rate that had to climb.',
+     bill:'Omar Seliem in The Hive · a Home Hive production · supervising the CX team · on Shopify',
+     title:'Home Hive — Operations &amp; CX Supervisor',meta:'Home Hive · kitchenware e-commerce',
+     plot:'I supervised the team across customer communication, Shopify store content and product listings. In month one, reworking escalation handling and delay detection lifted the delivery rate from 76% to 89%.',
+     cast:['Team leadership','CX design','Shopify content','Escalations'],
+     boxL:'Box office',box:[['76→89%','delivery rate'],['Month 1','time to turn it around']]},
+    {k:'voice',l:'l1',c:['#1B1410','#E06B1F','#F7EEDB','#C8261E'],ar:'صوت العميل',en:'VOICE OF THE CUSTOMER',gAr:'وثائقي',gEn:'DOCUMENTARY',
+     tag:'A documentary built from tickets, feedback and real behaviour.',
+     bill:'Omar Seliem in Voice of the Customer · an Amazon Egypt production · with Quality, CAP &amp; product teams',
+     title:'Amazon Egypt — Regional UX Specialist',meta:'Amazon Egypt · Aug 2023 — Sep 2024',
+     plot:'I analysed customer behaviour, feedback and support tickets to find where people got stuck, then turned it into clear reports and presentations for Quality, CAP and product teams, and tracked process fixes against KPIs.',
+     cast:['Customer research','Data analysis','Reporting','Stakeholder comms','KPI tracking'],
+     boxL:'Box office',box:[['Egypt','regional scope'],['13 mo','on the job']]},
+    {k:'glasses',l:'l2',c:['#1F6F6B','#F7EEDB','#F7EEDB','#1B1410'],ar:'البداية',en:'THE BEGINNING',gAr:'سيرة',gEn:'ORIGIN',
+     tag:'Where it started: the shop floor.',
+     bill:'Omar Seliem in The Beginning · an El-Adel Eyewear production · face to face with every customer',
+     title:'El-Adel Eyewear — Sales',meta:'El-Adel Eyewear · retail',
+     plot:'Face-to-face retail sales: reading what each customer actually needs, and closing. The first lesson behind everything that came after — people buy from people who listen.',
+     cast:['Retail sales','Customer service','Product knowledge'],
+     boxL:'Moral of the story',box:[['Listen','then sell']]}
+  ];
+
+  var grid=document.getElementById('films');
+  grid.innerHTML=films.map(function(f,i){
+    var v='--c1:'+f.c[0]+';--c2:'+f.c[1]+';--c3:'+f.c[2]+';--c4:'+f.c[3];
+    return '<article class="film" style="'+v+'">'+
+      '<div class="card '+f.l+'" role="button" tabindex="0" aria-pressed="false" aria-label="'+f.en+' poster. Press to flip for details.">'+
+        '<div class="face front">'+
+          '<span class="genre"><span dir="rtl" lang="ar">'+f.gAr+'</span> · '+f.gEn+'</span>'+
+          '<p class="pre"><span dir="rtl" lang="ar">عمر سليم يقدم</span><small>OMAR SELIEM PRESENTS</small></p>'+
+          '<div class="art" aria-hidden="true">'+art[f.k]+'</div>'+
+          '<h3 class="t-ar" dir="rtl" lang="ar">'+f.ar+'</h3>'+
+          '<p class="t-en">'+f.en+'</p>'+
+          '<p class="tag">'+f.tag+'</p>'+
+          '<p class="bill">'+f.bill+'</p>'+
+        '</div>'+
+        '<div class="face back">'+
+          '<div class="lc"><span>LOBBY CARD · No. '+String(i+1).padStart(2,'0')+'</span><span dir="rtl" lang="ar">بطاقة الفيلم</span></div>'+
+          '<h4>'+f.title+'</h4>'+
+          '<p class="meta">'+f.meta+'</p>'+
+          '<div><span class="lbl">PLOT</span><p>'+f.plot+'</p></div>'+
+          '<div><span class="lbl">CAST</span><ul class="cast">'+f.cast.map(function(c){return '<li>'+c+'</li>'}).join('')+'</ul></div>'+
+          '<div><span class="lbl">'+f.boxL.toUpperCase()+'</span><div class="box">'+f.box.map(function(b){return '<div><b>'+b[0]+'</b><span>'+b[1]+'</span></div>'}).join('')+'</div></div>'+
+          '<p class="flipnote">↺ TAP TO FLIP BACK</p>'+
+        '</div>'+
+      '</div></article>';
+  }).join('');
+
+  grid.querySelectorAll('.card').forEach(function(card){
+    function flip(){var f=card.parentNode.classList.toggle('flipped');card.setAttribute('aria-pressed',f?'true':'false')}
+    card.addEventListener('click',flip);
+    card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+  });
+
+  // Laurels
+  function laurel(){
+    var leaves='';
+    for(var i=0;i<9;i++){
+      var t=(112+i*15)*Math.PI/180, r=78;
+      var x=100+r*Math.cos(t), y=100+r*Math.sin(t);
+      var rot=(112+i*15)+90+35;
+      leaves+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="12" ry="5" transform="rotate('+rot+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>';
+      var x2=100+(r-12)*Math.cos(t+.12), y2=100+(r-12)*Math.sin(t+.12);
+      leaves+='<ellipse cx="'+x2.toFixed(1)+'" cy="'+y2.toFixed(1)+'" rx="10" ry="4.2" transform="rotate('+(rot-70)+' '+x2.toFixed(1)+' '+y2.toFixed(1)+')"/>';
+    }
+    var stem='<path d="M'+(100+78*Math.cos(105*Math.PI/180)).toFixed(1)+' '+(100+78*Math.sin(105*Math.PI/180)).toFixed(1)+' A78 78 0 0 1 '+(100+72*Math.cos(245*Math.PI/180)).toFixed(1)+' '+(100+72*Math.sin(245*Math.PI/180)).toFixed(1)+'" fill="none" stroke="#1B1410" stroke-width="2"/>';
+    var side='<g fill="#1B1410">'+stem+leaves+'</g>';
+    return '<svg viewBox="0 0 200 200" aria-hidden="true">'+side+'<g transform="translate(200 0) scale(-1 1)">'+side+'</g><path d="M86 182q14 -8 28 0" fill="none" stroke="#C8261E" stroke-width="3"/></svg>';
+  }
+  var certs=[
+    ['Digital Marketing Fundamentals','Udacity'],
+    ['Global Student Experience — Sales &amp; Marketing','Schneider Electric · 2026'],
+    ['Project Management Fundamentals','IBM SkillsBuild'],
+    ['Public Relations &amp; Customer Satisfaction','Amazon']
+  ];
+  var L=laurel();
+  document.getElementById('laurels').innerHTML=certs.map(function(c){
+    return '<div class="laurel">'+L+'<div><small>OFFICIAL SELECTION</small><b>'+c[0]+'</b><span>'+c[1]+'</span></div></div>';
+  }).join('');
+
+  // Credits: duplicate for seamless loop + pause control
+  var roll=document.getElementById('roll'), screen=document.getElementById('screen'), btn=document.getElementById('pause');
+  roll.appendChild(roll.firstElementChild.cloneNode(true)).setAttribute('aria-hidden','true');
+  btn.addEventListener('click',function(){var p=screen.classList.toggle('paused');btn.textContent=p?'▶ PLAY':'❚❚ PAUSE'});
+
+  // Copy buttons
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.copy), txt=el.textContent;
+      function done(){b.textContent='COPIED';setTimeout(function(){b.textContent='COPY'},1500)}
+      function sel(){try{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
+      try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()}
+    });
+  });
+})();
 </script>
+
+</body>
+</html>
