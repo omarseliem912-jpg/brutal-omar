@@ -116,6 +116,9 @@ a{color:inherit}
 .card{position:relative;aspect-ratio:2/3;max-width:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.7,.2,1);container-type:inline-size;cursor:pointer;outline:none}
 .card:focus-visible{outline:3px dashed var(--red);outline-offset:8px}
 .film.flipped .card{transform:rotateY(180deg)}
+.front,.back{transition:visibility 0s linear .35s}
+.film.flipped .front{visibility:hidden}
+.film:not(.flipped) .back{visibility:hidden}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:3px solid var(--ink);box-shadow:9px 9px 0 var(--ink)}
 .front{background:var(--c1);color:var(--c3);display:flex;flex-direction:column;align-items:center;text-align:center;padding:6cqw 6cqw 5cqw;gap:1.6cqw}
 .front::before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 42%,var(--c2) 0 5deg,transparent 5deg 10deg);opacity:.16;pointer-events:none}
