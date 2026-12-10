@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who Showed Up: social concept for Forus</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--kraft:#C9A075;--red:#E0301E;--ink:#161210;--paper:#F3E6D3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.95;margin:0;font-weight:400}
+h2{font-size:clamp(34px,5vw,58px);margin-bottom:16px}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:66ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.small{font-size:14px;opacity:.75}
+img,video{display:block;width:100%;height:auto}
+.hero{background:var(--kraft)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(64px,10vw,140px);transform:rotate(-2deg);transform-origin:left}
+.hero h1 span{background:linear-gradient(transparent 60%,var(--red) 60% 92%,transparent 92%)}
+.hero video{border:6px solid var(--ink)}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.tpl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,1fr);gap:14px;margin-top:22px;align-items:start}
+.cap{font-size:15px;margin-top:8px}
+.ink{background:var(--ink);color:var(--paper)}
+.fmts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.f{border-top:6px solid var(--red);padding-top:14px}
+.ink p{color:#e6d8c4}
+.red{background:var(--red);color:#FFF4E6}
+.red a{color:#FFF4E6;font-weight:700}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.tpl,.fmts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in grid">
+  <div>
+   <h1>Who <span>showed</span> up?</h1>
+   <p style="margin-top:28px;font-size:20px;font-weight:600">A social media concept for Forus by Omar Seliem.</p>
+   <p>Anti-NGO messaging says civil society is distant and talks too much. This concept answers with a simple question everyone can picture: when a crisis hits, who is there first? Usually neighbours, volunteers and local organisations. That's civil society.</p>
+   <p class="small">Look: cardboard placards, black marker type, one red. It's the material people use when they show up for each other.</p>
+  </div>
+  <video src="08-who-showed-up-explainer.mp4" autoplay muted loop playsinline controls aria-label="12-second animated version of the carousel"></video>
+ </div>
+</header>
+
+<section class="band">
+ <div class="in">
+  <h2>Launch carousel</h2>
+  <p>Four slides for Instagram and LinkedIn. The last slide asks followers to tag a group from their own community, which gives Forus member stories to share next.</p>
+  <div class="row">
+   <figure style="margin:0"><img src="01-carousel-who-showed-up.png" alt="Slide 1: When the water rose, who showed up first?"></figure>
+   <figure style="margin:0"><img src="02-carousel-neighbours.png" alt="Slide 2: Neighbours. Volunteers. Women's groups. Local NGOs."></figure>
+   <figure style="margin:0"><img src="03-carousel-civil-society.png" alt="Slide 3: That's civil society. 24,000 organisations, 124 countries."></figure>
+   <figure style="margin:0"><img src="04-carousel-protect.png" alt="Slide 4: Protect the people who show up."></figure>
+  </div>
+  <p class="cap">The same four slides are also cut as a 12-second video, shown above, for Reels, Shorts and LinkedIn.</p>
+ </div>
+</section>
+
+<section class="band" style="background:#E9D9C2">
+ <div class="in">
+  <h2>Reusable templates for members</h2>
+  <p>National platforms and regional coalitions can fill these in themselves, so the network posts in one style without waiting on the central team.</p>
+  <div class="tpl">
+   <figure style="margin:0"><img src="05-template-member-voices.png" alt="Member voices quote template"><figcaption class="cap"><b>Member voices.</b> A quote in the member's own language first, shared with consent.</figcaption></figure>
+   <figure style="margin:0"><img src="06-template-takeover-story.png" alt="Takeover story template"><figcaption class="cap"><b>Takeover.</b> One national platform runs Forus stories for a week.</figcaption></figure>
+   <figure style="margin:0"><img src="07-format-heard-vs-seen.png" alt="Heard vs seen format"><figcaption class="cap"><b>Heard vs. seen.</b> Answers one common myth with one member's real result.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band ink">
+ <div class="in">
+  <h2>Three formats I'd test first</h2>
+  <div class="fmts">
+   <div class="f"><h3>Platform takeovers</h3><p>Each week one of the 76 national platforms takes over Forus stories for five days. The member brings its own audience, and Forus gets real faces instead of logos.</p></div>
+   <div class="f"><h3>#WhoShowedUp call-outs</h3><p>After a crisis or a key advocacy moment, ask members to tag the groups that showed up. Collect, get consent, repost the best. The community makes the content.</p></div>
+   <div class="f"><h3>Report in 30 seconds</h3><p>Every Forus report becomes one carousel and one 30-second video built around a single number and a single member. Long reports reach people who will never open a PDF.</p></div>
+  </div>
+  <p class="small" style="margin-top:22px">How I'd judge them: saves and shares, new followers from member networks, and how many members reuse the templates. These come from Hootsuite data in the monthly reports.</p>
+ </div>
+</section>
+
+<footer class="band red">
+ <div class="in">
+  <h2>Omar Seliem</h2>
+  <p>Cairo, Egypt. Business development by day, brand and campaign concepts after hours. Native Arabic, fluent English.</p>
+  <p>O.seliem@outlook.com · <a href="https://www.linkedin.com/in/omar-seliem">LinkedIn</a> · <a href="https://omarseliem912-jpg.github.io/brutal-omar/heard/">Another concept: Heard, for Masakhane</a></p>
+  <p class="small">Figures from Forus: 24,000 organisations in 124 countries, through 76 national NGO platforms and 8 regional coalitions.</p>
+ </div>
+</footer>
+
+</body>
+</html>
