@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heard campaign for Masakhane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@600&family=Noto+Sans+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident pitch from a candidate, clear enough for funders
+   IDEA a campaign launch poster: one word heard in many tongues
+   PICTURE a wall of the word "water" in nine languages, one lit at a time
+   COLOUR ultramarine ground, paper white, coral accent, ink near-black
+   TYPE Familjen Grotesk display + Inter text, Noto for Ge'ez and Arabic script
+   LAYOUT laptop: title band then full-width word wall; phone: title, wall, text */
+:root{color-scheme:light;--u:#2323C8;--u2:#16168A;--paper:#F6F4EF;--ink:#14142B;--coral:#FF5B3A;--mute:#55557A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);margin-bottom:18px}
+h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.small{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--u);color:#fff}
+.hero .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:clamp(24px,4vw,44px)}
+.hero h1{font-size:clamp(64px,13vw,168px);letter-spacing:-.04em}
+.hero h1 span{color:var(--coral)}
+.hero .lede{font-size:clamp(18px,2vw,22px);max-width:34ch;margin:0}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid rgba(255,255,255,.35)}
+.w{padding:clamp(14px,2.4vw,28px) 4px;border-bottom:2px solid rgba(255,255,255,.35);display:flex;justify-content:space-between;align-items:baseline;gap:10px;transition:color .4s}
+.w b{font-family:"Familjen Grotesk","Noto Sans Ethiopic","Noto Sans Arabic",sans-serif;font-size:clamp(30px,5.4vw,68px);line-height:1;font-weight:700;letter-spacing:-.02em;color:rgba(255,255,255,.42);transition:color .4s}
+.w i{font-style:normal;font-size:14px;color:rgba(255,255,255,.75);white-space:nowrap}
+.w.on b{color:#fff}
+.w.on i{color:var(--coral)}
+.hero .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px;color:rgba(255,255,255,.8)}
+@media(max-width:600px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.w{flex-direction:column;gap:4px}}
+</style>
+<header class="band hero">
+ <div class="in">
+  <div class="top">
+   <h1>Heard<span>.</span></h1>
+   <p class="lede">A communications campaign for Masakhane. It treats every dataset as a voice that someone chose to share.</p>
+  </div>
+  <div class="wall" id="wall" aria-label="The word water in nine languages"></div>
+  <div class="foot">
+   <span>Spec work by Omar Seliem, written for the Communications Officer application. Not commissioned by Masakhane.</span>
+   <span>The word on the wall: water.</span>
+  </div>
+ </div>
+</header>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:28px}
+.fact{border-top:4px solid var(--ink);padding-top:14px}
+.fact strong{display:block;font-family:"Familjen Grotesk",sans-serif;font-size:clamp(44px,6vw,72px);line-height:1;color:var(--u);margin-bottom:8px;white-space:nowrap}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+ <div class="in">
+  <h2>Africa speaks in thousands of languages. AI hears very few of them.</h2>
+  <p>This gap is the story. It is easy to explain to anyone: you ask a phone for help, and it doesn't understand your language.</p>
+  <div class="facts">
+   <div class="fact"><strong>~30%</strong>of the world's living languages are African, 2,144 of 7,111, yet they get only a small share of NLP resources.</div>
+   <div class="fact"><strong>50</strong>of Africa's most spoken languages are the African Languages Hub's focus for datasets, models and research.</div>
+   <div class="fact"><strong>1 billion</strong>Africans are the people the Hub aims to reach with locally relevant AI tools by 2029.</div>
+  </div>
+  <p class="small" style="margin-top:22px">Sources: Masakhane paper, arXiv 2003.11529; Masakhane African Languages Hub page; Masakhane job posting, Dec 2026.</p>
+ </div>
+</section>
+
+<style>
+.idea{background:var(--ink);color:#fff}
+.idea .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.idea .big{font-family:"Familjen Grotesk",sans-serif;font-size:clamp(36px,5.6vw,66px);line-height:1.02;letter-spacing:-.03em}
+.idea .big em{font-style:normal;color:var(--coral)}
+.idea p{color:rgba(255,255,255,.86)}
+.idea ul{margin:0;padding-left:18px}
+.idea li{margin-bottom:10px;color:rgba(255,255,255,.86)}
+@media(max-width:760px){.idea .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band idea">
+ <div class="in grid">
+  <p class="big">Every dataset starts as a <em>voice</em>.</p>
+  <div>
+   <p><b style="color:#fff">Campaign line:</b> AI should hear Africa the way Africa speaks.</p>
+   <p>Funders, policymakers and communities all care about different things. One idea can reach all of them: behind every model there are people who spoke, recorded, translated and checked.</p>
+   <ul>
+    <li><b style="color:#fff">For communities:</b> your language belongs in the tools you use.</li>
+    <li><b style="color:#fff">For funders:</b> clear proof of who is reached, in which language, and what changed.</li>
+    <li><b style="color:#fff">For tech and policy:</b> African-led, consent-first data is the standard to follow.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border-top:4px solid var(--u)}
+.step{padding:18px 18px 4px 0;border-right:1px solid #d9d6ee}
+.step:last-child{border-right:0}
+.step .n{font-family:"Familjen Grotesk",sans-serif;font-size:15px;color:var(--u);font-weight:700}
+.step .ex{background:#fff;border-left:4px solid var(--coral);padding:10px 12px;font-size:15px;margin:12px 0 14px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step{border-right:0;border-bottom:1px solid #d9d6ee;padding-right:14px}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+ <div class="in">
+  <h2>How a research result becomes a story</h2>
+  <p>Every story the team produces follows the same four steps, from a short post up to a white paper. The example under each step is illustrative: it shows how a speech-data grant could be told.</p>
+  <div class="steps">
+   <div class="step"><div class="n">Person</div><h3>Start with someone</h3><p>One speaker, researcher or user, named in their own language, with their consent.</p><div class="ex">A nurse records everyday health questions in her language so a voice tool can understand them.</div></div>
+   <div class="step"><div class="n">Gap</div><h3>Show what was missing</h3><p>The everyday moment where today's technology fails them.</p><div class="ex">Before: voice assistants could not follow her patients' questions at all.</div></div>
+   <div class="step"><div class="n">Work</div><h3>Explain the work simply</h3><p>The dataset, model or grant, in one plain sentence with no jargon.</p><div class="ex">The grant funds hours of recorded speech, with gender balance, from real clinics.</div></div>
+   <div class="step"><div class="n">Proof</div><h3>End on evidence</h3><p>A number funders can check, and a next step for the reader.</p><div class="ex">Report: hours recorded, speakers reached, and how accurate the model became.</div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.car{background:var(--u);color:#fff}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:20px}
+.slide{flex:0 0 min(330px,78vw);aspect-ratio:4/5;scroll-snap-align:start;padding:24px;display:flex;flex-direction:column;justify-content:space-between;border-radius:4px}
+.slide .h{font-family:"Familjen Grotesk","Noto Sans Ethiopic","Noto Sans Arabic",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.s1{background:#fff;color:var(--ink)}.s1 .h{font-size:76px}
+.s2{background:var(--coral);color:var(--ink)}.s2 .h{font-size:30px;line-height:1.25}
+.s3{background:var(--ink);color:#fff}.s3 .h{font-size:34px}
+.s4{background:#fff;color:var(--u)}.s4 .h{font-size:32px}
+.slide small{font-size:13px;opacity:.8}
+.nav{display:flex;gap:10px;margin-top:10px}
+.nav button{min-width:44px;min-height:44px;border:2px solid #fff;background:transparent;color:#fff;font-size:20px;border-radius:4px;cursor:pointer}
+.nav button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+</style>
+<section class="band car">
+ <div class="in">
+  <h2>Launch series: "One word"</h2>
+  <p style="color:rgba(255,255,255,.86)">A weekly LinkedIn and Instagram carousel. Each week takes one everyday word tied to the Hub's sectors (water, medicine, school, harvest) and shows it in many languages. The final slide calls for voices, grantees or partners.</p>
+  <div class="track" id="track" tabindex="0" aria-label="Carousel slides">
+   <div class="slide s1"><small>1 / 4</small><div class="h">Water.</div><small>Swipe</small></div>
+   <div class="slide s2"><small>2 / 4</small><div class="h">maji · omi · ruwa · ውሃ · amanzi · ndox · biyo · مَيَّة</div><small>Swahili, Yorùbá, Hausa, Amharic, isiZulu, Wolof, Somali, Egyptian Arabic</small></div>
+   <div class="slide s3"><small>3 / 4</small><div class="h">Most AI tools only understand a few of these.</div><small>Africa has about 2,000 languages.</small></div>
+   <div class="slide s4"><small>4 / 4</small><div class="h">Masakhane is building the data so AI understands them all.</div><small>Masakhane · African Languages Hub</small></div>
+  </div>
+  <div class="nav"><button id="prev" aria-label="Previous slide">&larr;</button><button id="next" aria-label="Next slide">&rarr;</button></div>
+  <p class="small" style="color:rgba(255,255,255,.75);margin-top:12px">Sample slides. Before publishing, native speakers would check each word.</p>
+ </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #d9d6ee;vertical-align:top}
+th{font-family:"Familjen Grotesk",sans-serif;font-size:16px;border-bottom:3px solid var(--ink)}
+td:first-child{font-weight:600;color:var(--u)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;flex-direction:column;gap:2px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-size:13px;color:var(--mute)}}
+</style>
+<section class="band">
+ <div class="in">
+  <h2>Four content streams, one message</h2>
+  <p>All four streams come back to the same campaign line. Each one has a set audience, format and channel.</p>
+  <table class="stack">
+   <thead><tr><th>Stream</th><th>What it shows</th><th>Main audience</th><th>Format and channel</th></tr></thead>
+   <tbody>
+    <tr><td>Voices</td><td>The people who speak, record and check the data</td><td>Communities, general public</td><td>Short video portraits, Instagram and LinkedIn</td></tr>
+    <tr><td>Builders</td><td>Researchers, fellows and grantees and the work they do</td><td>Tech leaders, research community</td><td>Case studies, podcast episodes, research blog</td></tr>
+    <tr><td>Proof</td><td>Results in numbers: languages covered, datasets released, people reached</td><td>Funders, policymakers</td><td>Impact briefs, white papers, newsletter</td></tr>
+    <tr><td>Movement</td><td>Open calls, grants, events and ways to join</td><td>Everyone</td><td>"One word" carousels, press, partner channels</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px;margin-top:22px;counter-reset:r}
+.rule{background:#fff;padding:18px;border-top:4px solid var(--coral)}
+.rule p{margin:0;font-size:16px}
+</style>
+<section class="band" style="background:#ECEAF6">
+ <div class="in">
+  <h2>Consent comes before the story</h2>
+  <p>A campaign about data sovereignty has to follow its own message. These five rules would go into the storytelling toolkit for grantees.</p>
+  <div class="rules">
+   <div class="rule"><h3>Ask twice</h3><p>Get consent before recording, and again before publishing.</p></div>
+   <div class="rule"><h3>They see it first</h3><p>The person reviews their story and quotes before anything goes live.</p></div>
+   <div class="rule"><h3>Their words, their language</h3><p>Quote people in their own language first, with the translation after.</p></div>
+   <div class="rule"><h3>Credit, always</h3><p>Name the communities and contributors behind every dataset we feature.</p></div>
+   <div class="rule"><h3>Right to leave</h3><p>Anyone can withdraw their story later, and we take it down.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:24px}
+.m{padding:0 20px 0 0;border-left:4px solid var(--u);padding-left:18px}
+.m .when{font-family:"Familjen Grotesk",sans-serif;font-weight:700;color:var(--u);font-size:15px}
+.m ul{padding-left:18px;margin:8px 0 0}
+.m li{margin-bottom:6px;font-size:16px}
+.kpi{margin-top:30px;padding:20px;background:var(--ink);color:#fff}
+.kpi p{color:rgba(255,255,255,.86);margin:0}
+@media(max-width:800px){.plan{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<section class="band">
+ <div class="in">
+  <h2>The first 90 days</h2>
+  <div class="plan">
+   <div class="m"><div class="when">Month 1: Listen</div><h3>Audit and collect</h3><ul><li>Review existing channels, messages and past campaigns</li><li>Interview 6 to 8 researchers and grantees</li><li>Draft the storytelling toolkit and consent rules</li></ul></div>
+   <div class="m"><div class="when">Month 2: Launch</div><h3>Go public</h3><ul><li>Start the weekly "One word" series</li><li>Publish the first three Voices portraits</li><li>Launch the newsletter with one story per issue</li></ul></div>
+   <div class="m"><div class="when">Month 3: Prove</div><h3>Report and train</h3><ul><li>First impact brief for funders</li><li>A storytelling workshop for grantees</li><li>Review the numbers and adjust the plan</li></ul></div>
+  </div>
+  <div class="kpi"><p><b style="color:#fff">What I'd measure:</b> stories submitted by grantees, engagement on LinkedIn from funders and partners, newsletter sign-ups, media and partner pickups, and traffic to open calls. Targets would be set after the Month 1 audit, from Masakhane's real baseline.</p></div>
+ </div>
+</section>
+
+<style>
+.me{background:var(--coral);color:var(--ink)}
+.me .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.me h3{font-size:24px}
+.me a{font-weight:600}
+@media(max-width:760px){.me .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band me">
+ <div class="in">
+  <h2>Who made this</h2>
+  <div class="grid">
+   <div><h3>Business side</h3><p>I'm a business development executive at Kennah Stays in Cairo. I turn revenue and market data into pitch decks that owners and investors can act on. That means making complex material clear for people who make decisions.</p></div>
+   <div><h3>Creative side</h3><p>I build brand ideas and campaign concepts, each starting from one human insight. This page is one example. I'm a native Arabic speaker and fluent in English.</p></div>
+  </div>
+  <p style="margin-top:10px">Omar Seliem · O.seliem@outlook.com · <a href="https://www.linkedin.com/in/omar-seliem">LinkedIn</a> · <a href="https://omarseliem912-jpg.github.io/brutal-omar/">Portfolio</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const words=[["maji","Swahili"],["omi","Yorùbá"],["ruwa","Hausa"],["ውሃ","Amharic"],["amanzi","isiZulu"],["ndox","Wolof"],["biyo","Somali"],["مَيَّة","Egyptian Arabic"],["water","English"]];
+const wall=document.getElementById('wall');
+wall.innerHTML=words.map(([w,l])=>`<div class="w"><b lang="">${w}</b><i>${l}</i></div>`).join('');
+const cells=[...wall.children];
+let k=0;cells[0].classList.add('on');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){setInterval(()=>{cells[k].classList.remove('on');k=(k+1)%cells.length;cells[k].classList.add('on')},1400)}
+const track=document.getElementById('track');
+const go=d=>{const s=track.querySelector('.slide');const step=s.getBoundingClientRect().width+16;track.scrollBy({left:d*step,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+}
+</script>
+</body>
+</html>
