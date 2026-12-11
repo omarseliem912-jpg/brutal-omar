@@ -5,150 +5,173 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Omar Seliem – Work</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
-<!--LOCALFONTS-->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-:root{--ink:#111;--mute:#6b6b66;--line:#e4e4df;--bg:#fff}
+:root{--ink:#0E0E0E;--paper:#F3F2EE;--mute:#77756F;--line:#D9D7D0}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Inter Tight",system-ui,sans-serif}
+body{overflow-x:clip}
+a{color:inherit;text-decoration:none}
 img{display:block;width:100%;height:auto}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header{padding:64px 0 48px;border-bottom:1px solid var(--line)}
-header h1{font-size:clamp(54px,9vw,128px);line-height:.92;letter-spacing:-.045em;margin:0 0 28px;font-weight:800}
-.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
-.intro p{font-size:clamp(20px,2.2vw,26px);line-height:1.3;margin:0;font-weight:500;max-width:30ch}
-.links{font-size:16px;color:var(--mute);text-align:right}
-.links a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--ink)}
-.proj{padding:72px 0;border-bottom:1px solid var(--line)}
-.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;margin-bottom:32px}
-.ph h2{font-size:clamp(36px,5vw,60px);line-height:.98;letter-spacing:-.035em;margin:0 0 10px;font-weight:800}
-.kind{font-size:15px;color:var(--mute)}
-.ph dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px 18px;font-size:17px}
-.ph dt{font-weight:700}
-.ph dd{margin:0}
-.g{display:grid;gap:12px}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.span2{grid-column:span 2}
-.plan{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.plan div{border-top:3px solid var(--ink);padding-top:12px;font-size:16px}
-.plan b{display:block;font-size:18px;margin-bottom:4px}
-footer{padding:64px 0 80px}
-footer h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.035em;margin:0 0 16px;font-weight:800;line-height:1}
-@media(max-width:820px){.intro,.ph{grid-template-columns:minmax(0,1fr)}.links{text-align:left}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:minmax(0,1fr)}}
-@media print{.proj{break-inside:auto}.ph{break-after:avoid}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px max(3vw,16px);mix-blend-mode:difference;color:#fff;font-weight:700;font-size:15px}
+.bar a{border-bottom:1.5px solid currentColor}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--ink);width:0;z-index:60}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px max(3vw,16px) 0;overflow:hidden}
+.hero h1{margin:0;font-weight:900;letter-spacing:-.055em;line-height:.82;font-size:clamp(76px,17vw,300px)}
+.hero h1 span{display:inline-block;transform:translateY(110%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.hero .sub{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:end;padding:34px 0 30px;border-bottom:2px solid var(--ink);opacity:0;animation:fade .8s .5s forwards}
+.hero .sub p{margin:0;font-size:clamp(20px,2vw,27px);font-weight:500;line-height:1.25;max-width:32ch}
+.hero .sub .r{text-align:right;color:var(--mute);font-size:15px}
+@keyframes fade{to{opacity:1}}
+.marq{overflow:hidden;white-space:nowrap;border-bottom:2px solid var(--ink);padding:18px 0}
+.marq .t{display:inline-flex;gap:46px;animation:mq 26s linear infinite;font-weight:800;font-size:clamp(28px,3.6vw,52px);letter-spacing:-.03em;padding-right:46px}
+.marq .t i{font-style:normal;color:var(--mute);font-weight:500}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* horizontal gallery */
+.hz{position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.track{display:flex;height:100%;will-change:transform}
+.pan{flex:0 0 100vw;height:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:3vw;padding:90px max(3vw,16px) 50px;border-right:2px solid var(--ink);position:relative}
+.pan .txt{display:flex;flex-direction:column;justify-content:space-between}
+.pan h2{margin:0;font-weight:900;letter-spacing:-.05em;line-height:.86;font-size:clamp(54px,7vw,124px)}
+.pan .kind{margin-top:14px;color:var(--mute);font-size:15px;font-weight:500}
+.pan dl{margin:0;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px 14px;font-size:16px;max-width:46ch}
+.pan dt{font-weight:800}.pan dd{margin:0}
+.pics{position:relative;height:100%}
+.pics figure{position:absolute;margin:0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.pics figure img{height:auto}
+.hint{position:absolute;right:max(3vw,16px);bottom:18px;font-size:14px;color:var(--mute);font-weight:500}
+
+/* index list with hover reveal */
+.idx{padding:90px max(3vw,16px) 40px}
+.idx h3{margin:0 0 18px;font-size:15px;color:var(--mute);font-weight:500}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:2px solid var(--ink);padding:14px 0;cursor:pointer;transition:padding .35s cubic-bezier(.2,.8,.2,1),color .3s}
+.row:last-child{border-bottom:2px solid var(--ink)}
+.row b{font-weight:900;font-size:clamp(34px,5.4vw,84px);letter-spacing:-.045em;line-height:1}
+.row span{color:var(--mute);font-size:15px;text-align:right}
+.row:hover{padding-left:28px}
+.peek{position:fixed;left:0;top:0;width:300px;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-4deg);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}
+.peek img{box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+
+/* footer */
+footer{background:var(--ink);color:var(--paper);padding:80px max(3vw,16px) 40px;overflow:hidden}
+footer .big{font-weight:900;letter-spacing:-.05em;line-height:.88;font-size:clamp(50px,9vw,160px);margin:0 0 40px}
+footer .big a{border-bottom:4px solid var(--paper)}
+footer .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:#aaa;font-size:15px}
+footer .meta a{color:var(--paper);font-weight:700}
+
+/* reveal for mobile stack */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:820px){
+ .hero .sub{grid-template-columns:minmax(0,1fr)}.hero .sub .r{text-align:left}
+ .pin{position:relative;height:auto;overflow:visible}
+ .track{display:block;transform:none!important}
+ .pan{display:block;height:auto;padding:56px 16px;border-right:0;border-bottom:2px solid var(--ink)}
+ .pan dl{margin:22px 0}
+ .pics{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .pics figure{position:static;width:auto!important;box-shadow:none}
+ .pics figure.w{grid-column:span 2}
+ .pics figure img{transform:none;height:auto}
+ .hint,.peek{display:none}
+ .row:hover{padding-left:0}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="prog" id="prog"></div>
+<div class="bar"><span>Omar Seliem</span><a href="mailto:O.seliem@outlook.com">O.seliem@outlook.com</a></div>
 
-<header>
- <h1>Omar Seliem</h1>
- <div class="intro">
-  <p>I manage clients by day and build campaigns after hours. This is the creative work I can talk about with any client.</p>
-  <div class="links">O.seliem@outlook.com<br><a href="https://www.linkedin.com/in/omar-seliem">LinkedIn</a></div>
- </div>
+<header class="hero">
+ <h1><span>Omar</span><br><span>Seliem</span></h1>
+ <div class="sub"><p>I manage clients by day and build campaigns after hours. This is the creative work I can talk about with any client.</p><div class="r">Cairo, Egypt · Arabic and English<br>Scroll to see the work</div></div>
 </header>
+<div class="marq" aria-hidden="true"><div class="t" id="mq"></div></div>
 
-<section class="proj">
- <div class="ph">
-  <div><h2>The receipt chase</h2><div class="kind">Ramp · Paid social ad set · Spec project, not commissioned</div></div>
-  <dl>
-   <dt>Insight</dt><dd>Finance people don't hate expenses. They hate chasing other people for receipts on a Friday night.</dd>
-   <dt>Idea</dt><dd>Make the receipt the hero. Missing in red when you're chasing it, matched in yellow when Ramp does it for you.</dd>
-   <dt>Made</dt><dd>3 feed ads, each testing a different hook, a story version and a LinkedIn banner.</dd>
-  </dl>
- </div>
- <div class="g g3">
-  <img src="../work/img/ramp-1.jpg" alt="Ad: It's Friday, 6:42 pm. You're still chasing receipts.">
-  <img src="../work/img/ramp-2.jpg" alt="Ad: before and after, chat asking for a receipt vs matched receipt">
-  <img src="../work/img/ramp-3.jpg" alt="Ad: Receipts match themselves.">
- </div>
- <div class="g" style="grid-template-columns:minmax(0,.56fr) minmax(0,1.6fr);margin-top:12px;align-items:start">
-  <img src="../work/img/ramp-story.jpg" alt="Story ad: Still chasing receipts?">
-  <div>
-   <img src="../work/img/ramp-linkedin.jpg" alt="LinkedIn ad: Close the books. Not your weekend.">
-   <div class="plan">
-    <div><b>Hook A: the moment</b>Friday 6:42 pm. Tests if a specific, relatable time stops the scroll.</div>
-    <div><b>Hook B: before / after</b>Shows the problem and the fix in one frame, no copy needed.</div>
-    <div><b>Hook C: the promise</b>One bold claim. If it wins, the audience already knows the problem.</div>
-   </div>
-   <p style="font-size:16px;color:var(--mute);margin-top:18px">How I'd iterate: run all three for a week, keep the winning hook, then test it with new visuals and new first lines. Losing hooks get rewritten, not just recoloured.</p>
-  </div>
- </div>
-</section>
+<section class="hz" id="hz"><div class="pin"><div class="track" id="track"></div><div class="hint" id="hint">Keep scrolling →</div></div></section>
 
-<section class="proj">
- <div class="ph">
-  <div><h2>Every alley is a stadium</h2><div class="kind">Adidas Egypt · Campaign concept · Spec project</div></div>
-  <dl>
-   <dt>Insight</dt><dd>Real football in Egypt isn't in stadiums. It's in alleys, on rooftops, between two bricks.</dd>
-   <dt>Idea</dt><dd>كورة شارع: an alley league where every street can put itself on the map.</dd>
-   <dt>Made</dt><dd>Campaign key visual, street poster wall, weekly social story.</dd>
-  </dl>
- </div>
- <div class="g" style="grid-template-columns:minmax(0,1fr) minmax(0,.36fr)">
-  <div class="g"><img src="../work/img/adidas-main.jpg" alt="Kora Sharea campaign overview"><img src="../work/img/adidas-wall.jpg" alt="Street poster wall"></div>
-  <img src="../work/img/adidas-story.jpg" alt="Pitch of the week story">
- </div>
-</section>
-
-<section class="proj">
- <div class="ph">
-  <div><h2>Who showed up?</h2><div class="kind">Forus · Social media concept</div></div>
-  <dl>
-   <dt>Insight</dt><dd>Arguing with anti-NGO messaging doesn't work. A question everyone can answer from their own street does.</dd>
-   <dt>Idea</dt><dd>When things went wrong, who showed up first? Neighbours, volunteers, local groups. That's civil society.</dd>
-   <dt>Made</dt><dd>4-slide carousel, a short video cut and three templates members fill in themselves.</dd>
-  </dl>
- </div>
- <div class="g g4">
-  <img src="../work/img/forus-1.jpg" alt="When the water rose, who showed up first?"><img src="../work/img/forus-2.jpg" alt="Neighbours. Volunteers. Women's groups. Local NGOs."><img src="../work/img/forus-3.jpg" alt="That's civil society."><img src="../work/img/forus-4.jpg" alt="Protect the people who show up.">
- </div>
- <div class="g" style="grid-template-columns:minmax(0,1fr) minmax(0,.71fr) minmax(0,1fr);margin-top:12px;align-items:start">
-  <figure style="margin:0"><img src="../work/img/forus-quote.jpg" alt="Member voices quote template"><figcaption class="kind" style="margin-top:8px">Member voices: a quote card members fill in, own language first.</figcaption></figure>
-  <figure style="margin:0"><img src="../work/img/forus-takeover.jpg" alt="Takeover story template"><figcaption class="kind" style="margin-top:8px">Takeover: one national platform runs the stories for a week.</figcaption></figure>
-  <figure style="margin:0"><img src="../work/img/forus-heard.jpg" alt="Heard vs seen format"><figcaption class="kind" style="margin-top:8px">Heard vs. seen: one myth, answered with one member's real result.</figcaption></figure>
- </div>
-</section>
-
-<section class="proj">
- <div class="ph">
-  <div><h2>Table talk</h2><div class="kind">El Horreya café, Downtown Cairo · Brand identity · Spec project</div></div>
-  <dl>
-   <dt>Insight</dt><dd>Since 1936 people have come to El Horreya to talk, about everything.</dd>
-   <dt>Idea</dt><dd>Turn the café into a newspaper. Every coaster, menu and post prints one line overheard at the tables.</dd>
-   <dt>Made</dt><dd>Masthead logo, poster, coaster set, social post.</dd>
-  </dl>
- </div>
- <div class="g g2">
-  <img src="../work/img/horreya-main.jpg" alt="El Horreya identity overview" class="span2">
-  <img src="../work/img/horreya-logo.jpg" alt="Logo system"><img src="../work/img/horreya-coasters.jpg" alt="Coaster set">
- </div>
-</section>
-
-<section class="proj">
- <div class="ph">
-  <div><h2>Tetr</h2><div class="kind">Egyptian fashion label · Brand identity · Self-initiated</div></div>
-  <dl>
-   <dt>Insight</dt><dd>A whole generation grew up quoting the same 2000s Egyptian films.</dd>
-   <dt>Idea</dt><dd>Every collection is a film, and every piece has its own opening credits. Collection 01: Mido.</dd>
-   <dt>Made</dt><dd>Wordmark, colour and type system, hang tags, end-credits post.</dd>
-  </dl>
- </div>
- <div class="g g2">
-  <img src="../work/img/tetr-main.jpg" alt="Tetr brand opening" class="span2">
-  <img src="../work/img/tetr-logo.jpg" alt="Tetr logo system"><img src="../work/img/tetr-tag.jpg" alt="Hang tags">
- </div>
-</section>
+<section class="idx"><h3>All work</h3><div id="rows"></div></section>
+<div class="peek" id="peek"><img id="peekimg" alt=""></div>
 
 <footer>
- <h2>Let's make something people stop for.</h2>
- <p>O.seliem@outlook.com · <a href="https://www.linkedin.com/in/omar-seliem">linkedin.com/in/omar-seliem</a> · Cairo, Egypt · Arabic and English</p>
+ <p class="big">Let's make something people <a href="mailto:O.seliem@outlook.com">stop for.</a></p>
+ <div class="meta"><span>O.seliem@outlook.com</span><a href="https://www.linkedin.com/in/omar-seliem">LinkedIn</a><span>Cairo, Egypt</span></div>
 </footer>
 
-</div>
+<script>
+{
+const IMG='../work/img/';
+const P=[
+ {id:'ramp',t:'The receipt chase',k:'Ramp · Paid social ad set · Spec project',
+  i:'Finance people don\'t hate expenses. They hate chasing receipts on a Friday night.',
+  d:'Make the receipt the hero: missing in red, matched in yellow.',
+  m:'3 feed ads testing 3 hooks, a story and a LinkedIn banner.',
+  pics:[['ramp-1',0,0,40],['ramp-3',43,8,33],['ramp-story',79,2,20],['ramp-linkedin',10,55,60]]},
+ {id:'adidas',t:'Every alley is a stadium',k:'Adidas Egypt · Campaign concept · Spec project',
+  i:'Real football in Egypt isn\'t in stadiums. It\'s in alleys, between two bricks.',
+  d:'كورة شارع: an alley league where every street puts itself on the map.',
+  m:'Key visual, street poster wall, weekly social story.',
+  pics:[['adidas-main',0,0,66],['adidas-story',70,0,26],['adidas-wall',8,55,54]]},
+ {id:'forus',t:'Who showed up?',k:'Forus · Social media concept',
+  i:'Arguing with anti-NGO messaging doesn\'t work. A question anyone can answer does.',
+  d:'When things went wrong, who showed up first? That\'s civil society.',
+  m:'Carousel, a short video cut and 3 templates members fill in.',
+  pics:[['forus-1',0,0,30],['forus-2',34,3,30],['forus-4',68,0,30],['forus-takeover',4,52,20],['forus-quote',28,53,30],['forus-heard',62,52,30]]},
+ {id:'horreya',t:'Table talk',k:'El Horreya café, Downtown Cairo · Brand identity · Spec project',
+  i:'Since 1936 people have come to El Horreya to talk, about everything.',
+  d:'Turn the café into a newspaper. Every coaster prints one line overheard at the tables.',
+  m:'Masthead logo, poster, coaster set, social post.',
+  pics:[['horreya-main',0,0,66],['horreya-poster',70,2,28],['horreya-coasters',0,57,50],['horreya-social',56,54,26]]},
+ {id:'tetr',t:'Tetr',k:'Egyptian fashion label · Brand identity · Self-initiated',
+  i:'A whole generation grew up quoting the same 2000s Egyptian films.',
+  d:'Every collection is a film, every piece has opening credits. Collection 01: Mido.',
+  m:'Wordmark, colour and type system, hang tags, end credits.',
+  pics:[['tetr-main',0,0,66],['tetr-end',70,4,28],['tetr-tag',0,57,50],['tetr-logo',54,57,40]]}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('mq').innerHTML=[...P,...P].map(p=>`<span>${esc(p.t)}</span><i>✳</i>`).join('');
+const track=document.getElementById('track');
+track.innerHTML=P.map((p,n)=>`<article class="pan" id="${p.id}"><div class="txt"><div><h2>${esc(p.t)}</h2><div class="kind">${esc(p.k)}</div></div><dl><dt>Insight</dt><dd>${esc(p.i)}</dd><dt>Idea</dt><dd>${esc(p.d)}</dd><dt>Made</dt><dd>${esc(p.m)}</dd></dl></div><div class="pics">${p.pics.map(([f,x,y,w],j)=>`<figure class="${w>55?'w':''}" style="left:${x}%;top:${y}%;width:${w}%" data-s="${(j%3-1)*0.6}"><img src="${IMG}${f}.jpg" alt="${esc(p.t)}" ${n>0?'loading="lazy"':''}></figure>`).join('')}</div></article>`).join('');
+document.getElementById('rows').innerHTML=P.map(p=>`<a class="row" href="#${p.id}" data-img="${IMG}${p.pics[0][0]}.jpg"><b>${esc(p.t)}</b><span>${esc(p.k.split(' · ')[0])}</span></a>`).join('');
+
+const hz=document.getElementById('hz'),prog=document.getElementById('prog'),hint=document.getElementById('hint');
+const mq=matchMedia('(max-width:820px)'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const figs=[...document.querySelectorAll('.pics figure')];
+function size(){hz.style.height=mq.matches?'auto':(P.length*100)+'vh'}
+function tick(){
+ const H=document.documentElement.scrollHeight-innerHeight;prog.style.width=(scrollY/H*100)+'%';
+ if(mq.matches)return;
+ const r=hz.getBoundingClientRect(),total=hz.offsetHeight-innerHeight;
+ const p=Math.min(1,Math.max(0,-r.top/total));
+ const x=p*(P.length-1)*innerWidth;
+ track.style.transform=`translate3d(${-x}px,0,0)`;
+ hint.style.opacity=p>.95?0:1;
+ if(rm)return;
+ figs.forEach(f=>{const b=f.getBoundingClientRect();const c=(b.left+b.width/2)/innerWidth-.5;const s=+f.dataset.s;
+  f.style.transform=`translate3d(${c*-70*(1+s)}px,${c*24*s}px,0) rotate(${c*-2*s}deg)`;});
+}
+size();tick();addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',()=>{size();tick()});
+document.querySelectorAll('.row').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const i=P.findIndex(p=>'#'+p.id===a.getAttribute('href'));
+ if(mq.matches){document.getElementById(P[i].id).scrollIntoView({behavior:'smooth'});return}
+ const total=hz.offsetHeight-innerHeight;scrollTo({top:hz.offsetTop+total*(i/(P.length-1)),behavior:'smooth'})}));
+const peek=document.getElementById('peek'),pimg=document.getElementById('peekimg');let px=0,py=0,tx=0,ty=0;
+document.querySelectorAll('.row').forEach(a=>{a.addEventListener('mouseenter',()=>{pimg.src=a.dataset.img;peek.classList.add('on')});a.addEventListener('mouseleave',()=>peek.classList.remove('on'))});
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
+(function loop(){px+=(tx-px)*.15;py+=(ty-py)*.15;peek.style.left=px+'px';peek.style.top=py+'px';requestAnimationFrame(loop)})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+if(mq.matches){document.querySelectorAll('.pan,.pics figure').forEach(el=>{el.classList.add('rv');io.observe(el)})}
+}
+</script>
 </body>
 </html>
