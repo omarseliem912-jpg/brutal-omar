@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Omar Seliem: marketing, content and business development. Cairo, Egypt.">
+<meta name="description" content="Omar Seliem: creative work, campaigns and business development. Cairo, Egypt.">
 <title>Cinema Omar</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Lalezar&family=Limelight&family=Special+Elite&display=swap">
 <style>
@@ -220,6 +220,36 @@ a{color:inherit}
 .end small{display:block;margin-top:clamp(48px,7vw,80px);font-size:.75rem;color:#8f846f;letter-spacing:.1em}
 
 /* ===== RESPONSIVE ===== */
+/* ===== MIDNIGHT SCREENING (creative work) ===== */
+.late{background:var(--screen);color:var(--paper);padding:clamp(64px,9vw,120px) 0;position:relative;border-top:6px solid var(--red)}
+.late .head{text-align:center;margin-bottom:clamp(36px,5vw,64px)}
+.late .head span{display:block;font-family:var(--f-ar);font-size:clamp(1.6rem,3.4vw,2.4rem);color:var(--bulb)}
+.late .head b{display:block;font-family:var(--f-marq);font-weight:400;font-size:clamp(2.2rem,6vw,4.6rem);letter-spacing:.06em;line-height:1;color:var(--bulb);text-shadow:0 0 18px rgba(255,212,90,.45)}
+.late .head p{max-width:560px;margin:16px auto 0;color:var(--paper2)}
+.reels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(18px,2.6vw,34px)}
+.reel{grid-column:span 2;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.reel:nth-child(4){grid-column:2/span 2}
+.reel .frame{position:relative;aspect-ratio:4/5;padding:12px;background:var(--cream);box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--bulb),0 18px 40px rgba(0,0,0,.55);transition:transform .25s ease}
+.reel .frame img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.03)}
+.reel .no{position:absolute;top:0;left:0;background:var(--red);color:var(--cream);font-family:var(--f-cond);font-size:.8rem;letter-spacing:.14em;padding:5px 10px}
+.reel:hover .frame,.reel:focus-visible .frame{transform:translateY(-6px) rotate(-.6deg)}
+.reel:focus-visible{outline:none}
+.reel h3{margin:18px 0 2px;font-family:var(--f-cond);font-weight:400;font-size:clamp(1.3rem,2.2vw,1.7rem);letter-spacing:.04em;text-transform:uppercase;color:var(--cream)}
+.reel small{display:block;color:var(--paper2);font-size:.86rem}
+.reel em{display:inline-block;margin-top:8px;font-style:normal;font-family:var(--f-cond);letter-spacing:.14em;font-size:.78rem;color:var(--bulb)}
+/* projection room */
+.room{position:fixed;inset:0;z-index:1800;background:rgba(10,8,7,.97);display:none;flex-direction:column;color:var(--paper)}
+.room.on{display:flex}
+.room .bar{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:22px max(18px,4vw) 14px;border-bottom:1px solid rgba(239,227,200,.15)}
+.room h3{margin:0;font-family:var(--f-marq);font-weight:400;font-size:clamp(1.6rem,3.6vw,2.6rem);color:var(--bulb);line-height:1.05}
+.room .meta{font-family:var(--f-cond);letter-spacing:.14em;font-size:.8rem;color:var(--paper2);text-transform:uppercase;margin-top:6px}
+.room p{max-width:760px;margin:10px 0 0;font-size:.95rem;color:var(--paper)}
+.room .x{flex:none;background:var(--red);color:var(--cream);border:0;font-family:var(--f-cond);letter-spacing:.14em;font-size:.85rem;padding:10px 16px;cursor:pointer}
+.strip{flex:1;display:flex;gap:22px;align-items:center;overflow-x:auto;padding:24px max(18px,4vw);scroll-snap-type:x mandatory}
+.strip img{height:min(64vh,720px);width:auto;flex:none;scroll-snap-align:center;box-shadow:0 0 0 1px rgba(239,227,200,.2),0 20px 50px rgba(0,0,0,.6)}
+.room .hint{text-align:center;font-family:var(--f-cond);letter-spacing:.16em;font-size:.72rem;color:var(--paper2);padding:0 0 18px}
+@media (max-width:960px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.reel,.reel:nth-child(4){grid-column:auto}.reel:nth-child(5){grid-column:1/-1;max-width:calc(50% - 12px);justify-self:center}}
+@media (max-width:640px){.reels{grid-template-columns:minmax(0,1fr);max-width:380px;margin:0 auto}.reel:nth-child(5){max-width:none}.strip img{height:auto;width:84vw;max-height:62vh;object-fit:contain}}
 @media (max-width:960px){
   .films{grid-template-columns:repeat(2,minmax(0,1fr))}
   .laurels{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -263,6 +293,7 @@ a{color:inherit}
     <a class="brand" href="#top"><b>CINEMA OMAR</b><span dir="rtl" lang="ar">سينما عمر</span></a>
     <ul class="nav">
       <li><a href="#showing">Now Showing</a></li>
+      <li><a href="#late">Creative Work</a></li>
       <li><a href="#credits">Credits</a></li>
       <li><a href="#awards">Awards</a></li>
       <li class="hot"><a href="#tickets">Tickets</a></li>
@@ -309,6 +340,23 @@ a{color:inherit}
     <div class="films" id="films"></div>
   </div>
 </section>
+
+<!-- MIDNIGHT SCREENING -->
+<section class="late" id="late">
+  <div class="wrap">
+    <div class="head">
+      <span dir="rtl" lang="ar">حفلة منتصف الليل</span>
+      <b>MIDNIGHT SCREENING</b>
+      <p>The work I make after hours. Five campaigns and brands, most of them rooted in Cairo. Pick a poster to step into the projection room.</p>
+    </div>
+    <div class="reels" id="reels"></div>
+  </div>
+</section>
+<div class="room" id="room" role="dialog" aria-modal="true" aria-labelledby="roomT">
+  <div class="bar"><div><h3 id="roomT"></h3><div class="meta" id="roomM"></div><p id="roomP"></p></div><button class="x" id="roomX" type="button">CLOSE ✕</button></div>
+  <div class="strip" id="roomS"></div>
+  <div class="hint">SCROLL SIDEWAYS FOR MORE · ESC TO LEAVE</div>
+</div>
 
 <!-- INTERMISSION -->
 <div class="inter">
@@ -541,5 +589,41 @@ a{color:inherit}
 })();
 </script>
 
+<script>
+(function(){
+  var I='work/img/';
+  var work=[
+    {t:'Every Alley Is a Stadium',m:'Adidas Egypt · campaign concept',poster:'adidas-main.jpg',pos:'0% 50%',
+     p:'A street-football league where every alley in Cairo puts itself on the map. Key visual, a poster wall for the neighbourhoods, and a weekly story format for social.',
+     imgs:['adidas-main.jpg','adidas-wall.jpg','adidas-story.jpg']},
+    {t:'Table Talk',m:'El Horreya café, Downtown · brand identity',poster:'horreya-poster.jpg',pos:'50% 30%',
+     p:'Downtown\'s oldest café, treated like a newspaper. Coasters, posters and posts print the lines people say at the tables.',
+     imgs:['horreya-main.jpg','horreya-logo.jpg','horreya-poster.jpg','horreya-coasters.jpg','horreya-social.jpg']},
+    {t:'Effendi',m:'Omar Effendi, since 1856 · relaunch',poster:'effendi-campaign.jpg',pos:'50% 30%',
+     p:'The old department store comes back in two chapters. First "Ask your mom": families share their Omar Effendi memories. Then EFFENDI, a streetwear label whose drops wear Downtown\'s cement tiles.',
+     imgs:['effendi-main.jpg','effendi-logo.jpg','effendi-campaign.jpg','effendi-launch.jpg','effendi-social.jpg','effendi-merch.jpg']},
+    {t:'Who Showed Up?',m:'Forus · social concept',poster:'forus-1.jpg',pos:'50% 40%',
+     p:'An answer to anti-NGO talk with one simple question: when things fell apart, who actually showed up? A carousel, a short video and templates partners can reuse.',
+     imgs:['forus-1.jpg','forus-2.jpg','forus-3.jpg','forus-4.jpg','forus-quote.jpg','forus-heard.jpg','forus-takeover.jpg']},
+    {t:'The Receipt Chase',m:'Ramp · paid social',poster:'ramp-story.jpg',pos:'50% 30%',
+     p:'Three feed ads testing three hooks about chasing receipts, plus story and LinkedIn versions.',
+     imgs:['ramp-1.jpg','ramp-2.jpg','ramp-3.jpg','ramp-story.jpg','ramp-linkedin.jpg']}
+  ];
+  var g=document.getElementById('reels');
+  g.innerHTML=work.map(function(w,i){
+    return '<button class="reel" type="button" data-i="'+i+'"><div class="frame"><img loading="lazy" src="'+I+w.poster+'" alt="'+w.t+' poster" style="object-position:'+w.pos+'"><span class="no">REEL 0'+(i+1)+'</span></div><h3>'+w.t+'</h3><small>'+w.m+'</small><em>ENTER ▸</em></button>';
+  }).join('');
+  var room=document.getElementById('room'),S=document.getElementById('roomS'),last;
+  function open(i){var w=work[i];last=document.activeElement;
+    document.getElementById('roomT').textContent=w.t;document.getElementById('roomM').textContent=w.m;document.getElementById('roomP').textContent=w.p;
+    S.innerHTML=w.imgs.map(function(f){return '<img src="'+I+f+'" alt="'+w.t+'">'}).join('');S.scrollLeft=0;
+    room.classList.add('on');document.body.style.overflow='hidden';document.getElementById('roomX').focus();}
+  function close(){room.classList.remove('on');document.body.style.overflow='';if(last)last.focus();}
+  g.addEventListener('click',function(e){var b=e.target.closest('.reel');if(b)open(+b.dataset.i)});
+  document.getElementById('roomX').addEventListener('click',close);
+  room.addEventListener('click',function(e){if(e.target===room||e.target===S)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&room.classList.contains('on'))close()});
+})();
+</script>
 </body>
 </html>
