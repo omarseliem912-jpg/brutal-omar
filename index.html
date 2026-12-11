@@ -220,6 +220,16 @@ a{color:inherit}
 .end small{display:block;margin-top:clamp(48px,7vw,80px);font-size:.75rem;color:#8f846f;letter-spacing:.1em}
 
 /* ===== RESPONSIVE ===== */
+/* ===== HALL SWITCH ===== */
+.halls{background:var(--ink);padding:18px 0;border-top:4px solid var(--red);scroll-margin-top:64px}
+.halls .wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hall{background:transparent;border:2px solid rgba(239,227,200,.3);color:var(--paper);padding:14px 18px;text-align:left;cursor:pointer;font:inherit;transition:.2s}
+.hall small{display:block;font-family:var(--f-cond);letter-spacing:.14em;font-size:.72rem;color:var(--paper2)}
+.hall b{display:block;font-family:var(--f-marq);font-weight:400;font-size:clamp(1rem,2.4vw,1.5rem);letter-spacing:.05em;margin-top:2px}
+.hall.on{border-color:var(--bulb);background:var(--bulb);color:var(--ink)}
+.hall.on small{color:var(--ink2)}
+.hall:not(.on):hover{border-color:var(--bulb)}
+.late{border-top:0}
 /* ===== MIDNIGHT SCREENING (creative work) ===== */
 .late{background:var(--screen);color:var(--paper);padding:clamp(64px,9vw,120px) 0;position:relative;border-top:6px solid var(--red)}
 .late .head{text-align:center;margin-bottom:clamp(36px,5vw,64px)}
@@ -292,10 +302,8 @@ a{color:inherit}
   <div class="wrap">
     <a class="brand" href="#top"><b>CINEMA OMAR</b><span dir="rtl" lang="ar">سينما عمر</span></a>
     <ul class="nav">
-      <li><a href="#showing">Now Showing</a></li>
-      <li><a href="#late">Creative Work</a></li>
-      <li><a href="#credits">Credits</a></li>
-      <li><a href="#awards">Awards</a></li>
+      <li><a href="#late" data-hall="1">Creative Work</a></li>
+      <li><a href="#nine" data-hall="2">9 to 5</a></li>
       <li class="hot"><a href="#tickets">Tickets</a></li>
     </ul>
   </div>
@@ -308,20 +316,19 @@ a{color:inherit}
     <div class="frame">
       <div class="stamp" aria-hidden="true"><span><i dir="rtl" lang="ar">القاهرة</i>CAIRO<br>2026</span></div>
       <p class="presents"><span dir="rtl" lang="ar">★ عمر سليم يقدم ★</span><small>OMAR SELIEM PRESENTS</small></p>
-      <p class="ribbon"><span dir="rtl" lang="ar">لأول مرة على الشاشة</span> — for the first time, worldwide &amp; remote</p>
+      <p class="ribbon"><span dir="rtl" lang="ar">لأول مرة على الشاشة</span> — for the first time on screen, made in Cairo</p>
       <h1 class="name-ar" dir="rtl" lang="ar">البورتفوليو</h1>
       <p class="strongest"><span dir="rtl" lang="ar">في أقوى أدواره</span><small>IN HIS STRONGEST ROLES</small></p>
       <ul class="roles">
-        <li>Marketing</li><li>Content</li><li>Business Development</li><li>Operations</li><li>Research</li>
+        <li>Campaigns</li><li>Brand Identity</li><li>Art Direction</li><li>Social Content</li><li>Business Development</li>
       </ul>
       <p class="billing">
-        Omar Seliem <em>in</em> a Cairo story <em>· written by</em> Omar Seliem <em>· content for</em> Instagram, TikTok, email &amp; the web
-        <em>· business development at</em> Kennah Stays <em>· operations at</em> Home Hive <em>· research at</em> Amazon Egypt
-        <em>· sales at</em> El-Adel Eyewear <em>· educated at</em> Cairo University <em>· now booking</em> remote roles
+        Omar Seliem <em>in</em> a Cairo story <em>· ideas &amp; art direction by</em> Omar Seliem <em>· campaigns for</em> Adidas, El Horreya, Omar Effendi, Forus &amp; Bisco Misr
+        <em>· by day, business development at</em> Kennah Stays <em>· educated at</em> Cairo University <em>· now booking</em> creative roles
       </p>
       <div class="cta">
-        <a class="btn" href="#showing">See what's showing ↓</a>
-        <a class="btn alt" href="#tickets">Book a ticket</a>
+        <a class="btn" href="#late" data-hall="1">See the work ↓</a>
+        <a class="btn alt" href="#nine" data-hall="2">The 9 to 5 →</a>
       </div>
     </div>
   </div>
@@ -329,18 +336,14 @@ a{color:inherit}
 
 <div class="strip" aria-hidden="true"><p id="stripText"></p></div>
 
-<!-- NOW SHOWING -->
-<section class="showing" id="showing">
+<!-- HALLS -->
+<nav class="halls" id="halls" aria-label="Choose a hall">
   <div class="wrap">
-    <div class="head">
-      <span dir="rtl" lang="ar">يعرض الآن</span>
-      <b>NOW SHOWING</b>
-      <p>Six features, one career. Tap any poster to flip it and read the lobby card.</p>
-    </div>
-    <div class="films" id="films"></div>
+    <button type="button" class="hall on" data-hall="1" aria-pressed="true"><small>HALL 1 · <span dir="rtl" lang="ar">بعد الساعة ٦</span></small><b>AFTER 6 · CREATIVE</b></button>
+    <button type="button" class="hall" data-hall="2" aria-pressed="false"><small>HALL 2 · <span dir="rtl" lang="ar">من ٩ لـ ٥</span></small><b>9 TO 5 · THE DAY JOB</b></button>
   </div>
-</section>
-
+</nav>
+<div id="hall1">
 <!-- MIDNIGHT SCREENING -->
 <section class="late" id="late">
   <div class="wrap">
@@ -357,6 +360,22 @@ a{color:inherit}
   <div class="strip" id="roomS"></div>
   <div class="hint">SCROLL SIDEWAYS FOR MORE · ESC TO LEAVE</div>
 </div>
+
+
+</div>
+<div id="hall2" hidden>
+<span id="nine"></span>
+<!-- NOW SHOWING -->
+<section class="showing" id="showing">
+  <div class="wrap">
+    <div class="head">
+      <span dir="rtl" lang="ar">يعرض الآن</span>
+      <b>NOW SHOWING</b>
+      <p>The day job. Six features, one career. Tap any poster to flip it and read the lobby card.</p>
+    </div>
+    <div class="films" id="films"></div>
+  </div>
+</section>
 
 <!-- INTERMISSION -->
 <div class="inter">
@@ -411,6 +430,7 @@ a{color:inherit}
   </div>
 </section>
 
+</div>
 <!-- TICKETS -->
 <section class="tickets" id="tickets">
   <div class="wrap">
@@ -421,7 +441,7 @@ a{color:inherit}
     <div class="ticket">
       <div class="t-main">
         <div class="t-top"><b>ADMIT ONE</b><span dir="rtl" lang="ar">تذكرة دخول</span></div>
-        <p>Box office is open for remote marketing, content and business development roles. UK, Gulf and worldwide.</p>
+        <p>Box office is open for creative, content and client roles. Cairo-based, happy on-site or remote.</p>
         <div class="lines">
           <div class="line"><small>EMAIL</small><span id="v-mail">O.seliem@outlook.com</span><button class="copy" data-copy="v-mail" type="button">COPY</button></div>
           <div class="line"><small>WHATSAPP</small><span id="v-wa">+20 109 145 3443</span><button class="copy" data-copy="v-wa" type="button">COPY</button></div>
@@ -430,7 +450,7 @@ a{color:inherit}
       </div>
       <div class="t-stub">
         <b>ADMIT ONE</b>
-        <span>ROW: REMOTE<br>SEAT: ANY TIME ZONE</span>
+        <span>ROW: CAIRO<br>SEAT: ANY HALL</span>
         <i dir="rtl" lang="ar">رقم ٠٠١</i>
       </div>
     </div>
@@ -454,7 +474,7 @@ a{color:inherit}
     setTimeout(function(){leader.classList.add('gone')},2700);}
 
   // Film strip text
-  var s='★ NOW SHOWING ★ CINEMA OMAR ★ سينما عمر ★ CAIRO 2026 ★ REMOTE WORLDWIDE ';
+  var s='★ NOW SHOWING ★ CINEMA OMAR ★ سينما عمر ★ CAIRO 2026 ★ MADE IN CAIRO ';
   document.getElementById('stripText').textContent=(s+s+s+s+s+s);
 
   function star(x,y,k,fill){return '<path transform="translate('+x+' '+y+') scale('+k+')" d="M0-5l1.5 3.4 3.7.4-2.8 2.5.8 3.7L0 3.1-3.2 5l.8-3.7-2.8-2.5 3.7-.4z" fill="'+fill+'"/>'}
@@ -623,6 +643,17 @@ a{color:inherit}
   document.getElementById('roomX').addEventListener('click',close);
   room.addEventListener('click',function(e){if(e.target===room||e.target===S)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&room.classList.contains('on'))close()});
+})();
+</script>
+<script>
+(function(){
+  var h1=document.getElementById('hall1'),h2=document.getElementById('hall2'),bar=document.getElementById('halls');
+  function go(n,scroll){h1.hidden=n!==1;h2.hidden=n!==2;
+    [].forEach.call(document.querySelectorAll('.hall'),function(b){var on=+b.dataset.hall===n;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+    if(scroll)bar.scrollIntoView({behavior:'smooth'});}
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-hall]');if(!a)return;e.preventDefault();go(+a.dataset.hall,true);
+    history.replaceState(null,'',a.dataset.hall==='2'?'#nine':'#late');});
+  if(location.hash==='#nine'||location.hash==='#showing'||location.hash==='#credits'||location.hash==='#awards')go(2,false);
 })();
 </script>
 </body>
