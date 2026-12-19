@@ -267,6 +267,14 @@ a{color:inherit}
 .strip img{height:min(64vh,720px);width:auto;flex:none;scroll-snap-align:center;box-shadow:0 0 0 1px rgba(239,227,200,.2),0 20px 50px rgba(0,0,0,.6)}
 .room .hint{text-align:center;font-family:var(--f-cond);letter-spacing:.16em;font-size:.72rem;color:var(--paper2);padding:0 0 18px}
 @media (max-width:960px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.reel,.reel:nth-child(4){grid-column:auto}.reel:nth-child(5){grid-column:1/-1;max-width:calc(50% - 12px);justify-self:center}}
+@media (min-width:901px){
+.room.on{display:grid;grid-template-columns:minmax(330px,28vw) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.room .bar{flex-direction:column;justify-content:flex-start;gap:18px;overflow-y:auto;border-bottom:0;border-right:1px solid rgba(239,227,200,.15);padding:26px 26px 26px max(18px,3vw)}
+.room .bar .x{order:-1}
+.room .strip{min-height:0;height:auto}
+.room .strip img{height:calc(100vh - 130px);max-height:none}
+.room .hint{grid-column:1/-1;padding-top:10px}
+}
 @media (max-width:640px){.reels{grid-template-columns:minmax(0,1fr);max-width:380px;margin:0 auto}.reel:nth-child(5){max-width:none}.strip img{height:auto;width:84vw;max-height:62vh;object-fit:contain}}
 @media (max-width:960px){
   .films{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -633,7 +641,7 @@ a{color:inherit}
      p:'It started with "Ask your mom", families sharing their Omar Effendi memories. The next chapter looks down: Downtown\'s old cement tiles, the patterns we walk over every day, become a concept fashion collection for Effendi.',
      cues:[['From floor to fit.','نقشة من وسط البلد.'],['Look down. Dress up.','بص تحت رجلك. هتلاقي النقشة.']],
      next:['Less remembrance. More reinvention','Photograph real tiles, turn the motifs into textile studies, then launch the concept collection through a lookbook. The pattern was always here.'],
-     imgs:['effendi-main.jpg','effendi-logo.jpg','effendi-campaign.jpg','effendi-launch.jpg','effendi-social.jpg','effendi-merch.jpg']},
+     imgs:['effendi-main.jpg','effendi-logo.jpg','effendi-campaign.jpg','effendi-launch.jpg','effendi-social.jpg']},
     {t:'Who Showed Up?',m:'Forus · spec social campaign',poster:'forus-1.jpg',pos:'50% 40%',
      p:'Arguments about civil society shouldn\'t outrun the evidence. Every story opens with one question and closes with a documented example of people showing up for others.',
      cues:[['Who showed up?','وقت الجد، مين كان موجود؟'],['Start with what happened.','قبل الكلام، شوف اللي حصل.']],
