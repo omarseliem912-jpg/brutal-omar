@@ -254,6 +254,14 @@ a{color:inherit}
 .room h3{margin:0;font-family:var(--f-marq);font-weight:400;font-size:clamp(1.6rem,3.6vw,2.6rem);color:var(--bulb);line-height:1.05}
 .room .meta{font-family:var(--f-cond);letter-spacing:.14em;font-size:.8rem;color:var(--paper2);text-transform:uppercase;margin-top:6px}
 .room p{max-width:760px;margin:10px 0 0;font-size:.95rem;color:var(--paper)}
+.room .cues{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:14px}
+.room .cue{display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--bulb);padding-left:12px}
+.room .cue b{font-family:var(--f-marq);font-weight:400;font-size:1.15rem;color:var(--bulb);line-height:1.15}
+.room .cue span{font-size:1rem;color:var(--paper)}
+.room p.next{font-size:.85rem;color:var(--paper2);margin-top:14px}
+.room p.next small{display:block;font-family:var(--f-cond);letter-spacing:.16em;font-size:.7rem;color:var(--paper2);margin-bottom:3px}
+.room p.next b{color:var(--paper);font-weight:600}
+@media (max-width:700px){.room .bar{max-height:52vh;overflow:auto}}
 .room .x{flex:none;background:var(--red);color:var(--cream);border:0;font-family:var(--f-cond);letter-spacing:.14em;font-size:.85rem;padding:10px 16px;cursor:pointer}
 .strip{flex:1;display:flex;gap:22px;align-items:center;overflow-x:auto;padding:24px max(18px,4vw);scroll-snap-type:x mandatory}
 .strip img{height:min(64vh,720px);width:auto;flex:none;scroll-snap-align:center;box-shadow:0 0 0 1px rgba(239,227,200,.2),0 20px 50px rgba(0,0,0,.6)}
@@ -323,7 +331,7 @@ a{color:inherit}
         <li>Campaigns</li><li>Brand Identity</li><li>Art Direction</li><li>Social Content</li><li>Business Development</li>
       </ul>
       <p class="billing">
-        Omar Seliem <em>in</em> a Cairo story <em>· ideas &amp; art direction by</em> Omar Seliem <em>· campaigns for</em> Adidas, El Horreya, Omar Effendi, Forus &amp; Bisco Misr
+        Omar Seliem <em>in</em> a Cairo story <em>· ideas &amp; art direction by</em> Omar Seliem <em>· campaigns for</em> Adidas, El Horreya, Omar Effendi &amp; Forus
         <em>· by day, business development at</em> Kennah Stays <em>· educated at</em> Cairo University <em>· now booking</em> creative roles
       </p>
       <div class="cta">
@@ -356,7 +364,7 @@ a{color:inherit}
   </div>
 </section>
 <div class="room" id="room" role="dialog" aria-modal="true" aria-labelledby="roomT">
-  <div class="bar"><div><h3 id="roomT"></h3><div class="meta" id="roomM"></div><p id="roomP"></p></div><button class="x" id="roomX" type="button">CLOSE ✕</button></div>
+  <div class="bar"><div><h3 id="roomT"></h3><div class="meta" id="roomM"></div><p id="roomP"></p><div class="cues" id="roomC"></div><p class="next" id="roomN"></p></div><button class="x" id="roomX" type="button">CLOSE ✕</button></div>
   <div class="strip" id="roomS"></div>
   <div class="hint">SCROLL SIDEWAYS FOR MORE · ESC TO LEAVE</div>
 </div>
@@ -611,21 +619,26 @@ a{color:inherit}
 (function(){
   var I='work/img/';
   var work=[
-    {t:'Every Alley Is a Stadium',m:'Adidas Egypt · campaign concept',poster:'adidas-main.jpg',pos:'0% 50%',
-     p:'A street-football league where every alley in Cairo puts itself on the map. Key visual, a poster wall for the neighbourhoods, and a weekly story format for social.',
+    {t:'Two Bricks',m:'Adidas Egypt · spec campaign',poster:'adidas-main.jpg',pos:'0% 50%',
+     p:'Two bricks turn any street into a football pitch. The campaign gives those goals the respect of a stadium: a neighbourhood poster system, a local pitch map and a weekly street-football story.',
+     cues:[['Two bricks. Game on.','طوبتين. والماتش بدأ.'],['No stadium. Still our game.','ملعبنا من طوبتين.']],
+     next:['Make the street the venue','Every street that plays gets its own poster and match story. Same goal, different streets.'],
      imgs:['adidas-main.jpg','adidas-wall.jpg','adidas-story.jpg']},
-    {t:'Table Talk',m:'El Horreya café, Downtown · brand identity',poster:'horreya-poster.jpg',pos:'50% 30%',
-     p:'Downtown\'s oldest café, treated like a newspaper. Coasters, posters and posts print the lines people say at the tables.',
+    {t:'Table Talk',m:'El Horreya café, Downtown · spec identity',poster:'horreya-poster.jpg',pos:'50% 30%',
+     p:'A conversation in a Downtown café is more alive than any headline. The café becomes a publication about what happens at its tables: posters as front pages, coasters as columns, posts as short editions.',
+     cues:[['The biggest story is at the next table.','الخبر الكبير عالترابيزة اللي جنبك.'],['The coffee runs out. The conversation doesn\'t.','القهوة بتخلص. الكلام لأ.']],
+     next:['Every edition begins at a table','One system for menus, front-page posters, a coaster column series and repeatable social editions.'],
      imgs:['horreya-main.jpg','horreya-logo.jpg','horreya-poster.jpg','horreya-coasters.jpg','horreya-social.jpg']},
-    {t:'Effendi',m:'Omar Effendi, since 1856 · relaunch',poster:'effendi-campaign.jpg',pos:'50% 30%',
-     p:'The old department store comes back in two chapters. First "Ask your mom": families share their Omar Effendi memories. Then EFFENDI, a streetwear label whose drops wear Downtown\'s cement tiles.',
+    {t:'From Floor to Fit',m:'Omar Effendi, since 1856 · spec relaunch',poster:'effendi-campaign.jpg',pos:'50% 30%',
+     p:'It started with "Ask your mom", families sharing their Omar Effendi memories. The next chapter looks down: Downtown\'s old cement tiles, the patterns we walk over every day, become a concept fashion collection for Effendi.',
+     cues:[['From floor to fit.','نقشة من وسط البلد.'],['Look down. Dress up.','بص تحت رجلك. هتلاقي النقشة.']],
+     next:['Less remembrance. More reinvention','Photograph real tiles, turn the motifs into textile studies, then launch the concept collection through a lookbook. The pattern was always here.'],
      imgs:['effendi-main.jpg','effendi-logo.jpg','effendi-campaign.jpg','effendi-launch.jpg','effendi-social.jpg','effendi-merch.jpg']},
-    {t:'Who Showed Up?',m:'Forus · social concept',poster:'forus-1.jpg',pos:'50% 40%',
-     p:'An answer to anti-NGO talk with one simple question: when things fell apart, who actually showed up? A carousel, a short video and templates partners can reuse.',
-     imgs:['forus-1.jpg','forus-2.jpg','forus-3.jpg','forus-4.jpg','forus-quote.jpg','forus-heard.jpg','forus-takeover.jpg']},
-    {t:'Ring the Bell',m:'Bisco Misr · rebrand',poster:'fosha-exam.jpg',pos:'50% 40%',
-     p:'Bisco Misr has been in Egypt\'s school breaks since 1957, so the rebrand lives in a school notebook: a name-label logo, packs that become school items, a chalkboard billboard and a "break exam" for Instagram.',
-     imgs:['fosha-main.jpg','fosha-logo.jpg','fosha-packs.jpg','fosha-board.jpg','fosha-exam.jpg','fosha-timetable.jpg']}
+    {t:'Who Showed Up?',m:'Forus · spec social campaign',poster:'forus-1.jpg',pos:'50% 40%',
+     p:'Arguments about civil society shouldn\'t outrun the evidence. Every story opens with one question and closes with a documented example of people showing up for others.',
+     cues:[['Who showed up?','وقت الجد، مين كان موجود؟'],['Start with what happened.','قبل الكلام، شوف اللي حصل.']],
+     next:['The second slide has to prove the first','Consented photos, a named source and a real action every time, so any partner can run the format without inventing a single success story.'],
+     imgs:['forus-1.jpg','forus-2.jpg','forus-3.jpg','forus-4.jpg','forus-quote.jpg','forus-heard.jpg','forus-takeover.jpg']}
   ];
   var g=document.getElementById('reels');
   g.innerHTML=work.map(function(w,i){
@@ -634,6 +647,8 @@ a{color:inherit}
   var room=document.getElementById('room'),S=document.getElementById('roomS'),last;
   function open(i){var w=work[i];last=document.activeElement;
     document.getElementById('roomT').textContent=w.t;document.getElementById('roomM').textContent=w.m;document.getElementById('roomP').textContent=w.p;
+    document.getElementById('roomC').innerHTML=w.cues.map(function(c){return '<div class="cue"><b>'+c[0]+'</b><span dir="rtl" lang="ar">'+c[1]+'</span></div>'}).join('');
+    document.getElementById('roomN').innerHTML='<small>NEXT CHAPTER · PROPOSED</small><b>'+w.next[0]+'.</b> '+w.next[1];
     S.innerHTML=w.imgs.map(function(f){return '<img src="'+I+f+'" alt="'+w.t+'">'}).join('');S.scrollLeft=0;
     room.classList.add('on');document.body.style.overflow='hidden';document.getElementById('roomX').focus();}
   function close(){room.classList.remove('on');document.body.style.overflow='';if(last)last.focus();}
