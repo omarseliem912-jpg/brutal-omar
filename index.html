@@ -304,7 +304,18 @@ a{color:inherit}
   .card,.front,.back{transition:none}
 }
 </style>
-</head>
+<style>
+.reels{grid-template-columns:repeat(4,minmax(0,1fr))}.reel,.reel:nth-child(4){grid-column:auto}
+@media(max-width:960px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.reels{grid-template-columns:1fr}}
+.room .strip{display:grid;grid-template-columns:100%;grid-auto-columns:100%;grid-auto-flow:column;overflow-x:auto;padding:10px 0;min-height:0;grid-template-rows:100%;scrollbar-width:none;gap:0}
+.room .strip:before,.room .strip:after{display:none}
+.room .strip img{object-fit:contain;height:100%;width:100%;max-height:100%;box-shadow:none;padding:0 12px}
+.room .hint{display:flex;align-items:center;justify-content:center;gap:20px;padding:10px 0 16px}
+.hint button{cursor:pointer;color:var(--ink);background:var(--bulb);font:18px var(--f-cond);padding:6px 16px;border:none}
+.hint button:disabled{opacity:.35}.room a{color:var(--bulb)}.room p{line-height:1.38}
+@media(max-width:900px){.room .bar{max-height:32dvh;overflow:auto;padding:12px 15px}.room.on{height:100dvh}.room .bar .x{position:sticky;top:0}.room .bar h3{font-size:24px}.room .bar p{font-size:14px}.room .cues{display:none}.room .hint{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+</style></head>
 <body>
 
 <!-- FILM LEADER -->
@@ -339,7 +350,7 @@ a{color:inherit}
         <li>Campaigns</li><li>Brand Identity</li><li>Art Direction</li><li>Social Content</li><li>Business Development</li>
       </ul>
       <p class="billing">
-        Omar Seliem <em>in</em> a Cairo story <em>· ideas &amp; art direction by</em> Omar Seliem <em>· campaigns for</em> Adidas, El Horreya, Omar Effendi &amp; Forus
+        Omar Seliem <em>in</em> a Cairo story <em>· ideas &amp; art direction by</em> Omar Seliem <em>· spec concepts for</em> Adidas, El Horreya, Omar Effendi &amp; Forus
         <em>· by day, business development at</em> Kennah Stays <em>· educated at</em> Cairo University <em>· now booking</em> creative roles
       </p>
       <div class="cta">
@@ -366,7 +377,7 @@ a{color:inherit}
     <div class="head">
       <span dir="rtl" lang="ar">حفلة منتصف الليل</span>
       <b>MIDNIGHT SCREENING</b>
-      <p>The work I make after hours. Five campaigns and brands, most of them rooted in Cairo. Pick a poster to step into the projection room.</p>
+      <p>The work I make after hours. Four independent concepts, three rooted in Cairo. Pick a poster to step into the projection room.</p>
     </div>
     <div class="reels" id="reels"></div>
   </div>
@@ -374,7 +385,7 @@ a{color:inherit}
 <div class="room" id="room" role="dialog" aria-modal="true" aria-labelledby="roomT">
   <div class="bar"><div><h3 id="roomT"></h3><div class="meta" id="roomM"></div><p id="roomP"></p><div class="cues" id="roomC"></div><p class="next" id="roomN"></p></div><button class="x" id="roomX" type="button">CLOSE ✕</button></div>
   <div class="strip" id="roomS"></div>
-  <div class="hint">SCROLL SIDEWAYS FOR MORE · ESC TO LEAVE</div>
+  <div class="hint"><button id="prev">PREV</button><span id="count" aria-live="polite"></span><button id="next">NEXT</button></div>
 </div>
 
 
@@ -626,39 +637,23 @@ a{color:inherit}
 <script>
 (function(){
   var I='work/img/';
-  var work=[
-    {t:'Two Bricks',m:'Adidas Egypt · spec campaign',poster:'adidas-main.jpg',pos:'0% 50%',
-     p:'Two bricks turn any street into a football pitch. The campaign gives those goals the respect of a stadium: a neighbourhood poster system, a local pitch map and a weekly street-football story.',
-     cues:[['Two bricks. Game on.','طوبتين. والماتش بدأ.'],['No stadium. Still our game.','ملعبنا من طوبتين.']],
-     next:['Make the street the venue','Every street that plays gets its own poster and match story. Same goal, different streets.'],
-     imgs:['adidas-main.jpg','adidas-wall.jpg','adidas-story.jpg']},
-    {t:'Table Talk',m:'El Horreya café, Downtown · spec identity',poster:'horreya-poster.jpg',pos:'50% 30%',
-     p:'A conversation in a Downtown café is more alive than any headline. The café becomes a publication about what happens at its tables: posters as front pages, coasters as columns, posts as short editions.',
-     cues:[['The biggest story is at the next table.','الخبر الكبير عالترابيزة اللي جنبك.'],['The coffee runs out. The conversation doesn\'t.','القهوة بتخلص. الكلام لأ.']],
-     next:['Every edition begins at a table','One system for menus, front-page posters, a coaster column series and repeatable social editions.'],
-     imgs:['horreya-main.jpg','horreya-logo.jpg','horreya-poster.jpg','horreya-coasters.jpg','horreya-social.jpg']},
-    {t:'From Floor to Fit',m:'Omar Effendi, since 1856 · spec relaunch',poster:'effendi-campaign.jpg',pos:'50% 30%',
-     p:'It started with "Ask your mom", families sharing their Omar Effendi memories. The next chapter looks down: Downtown\'s old cement tiles, the patterns we walk over every day, become a concept fashion collection for Effendi.',
-     cues:[['From floor to fit.','نقشة من وسط البلد.'],['Look down. Dress up.','بص تحت رجلك. هتلاقي النقشة.']],
-     next:['Less remembrance. More reinvention','Photograph real tiles, turn the motifs into textile studies, then launch the concept collection through a lookbook. The pattern was always here.'],
-     imgs:['effendi-main.jpg','effendi-logo.jpg','effendi-campaign.jpg','effendi-launch.jpg','effendi-social.jpg','effendi-bag.jpg']},
-    {t:'Who Showed Up?',m:'Forus · spec social campaign',poster:'forus-1.jpg',pos:'50% 40%',
-     p:'Arguments about civil society shouldn\'t outrun the evidence. Every story opens with one question and closes with a documented example of people showing up for others.',
-     cues:[['Who showed up?','وقت الجد، مين كان موجود؟'],['Start with what happened.','قبل الكلام، شوف اللي حصل.']],
-     next:['The second slide has to prove the first','Consented photos, a named source and a real action every time, so any partner can run the format without inventing a single success story.'],
-     imgs:['forus-1.jpg','forus-2.jpg','forus-3.jpg','forus-4.jpg','forus-quote.jpg','forus-heard.jpg','forus-takeover.jpg']}
-  ];
+  var work=[{"t":"Two Bricks","m":"Adidas Egypt · spec campaign","p":"The goalposts are two bricks. The captain owns the ball. A Cairo street game gets a poster series, an illustrated pitch diagram and a matchday story.","cues":[["Two bricks. Your move.","طوبتين والباقي عليك"],["One player short.","إحنا ناقصين واحد"]],"next":["Matchday","Ask local players to nominate their street and tell the story behind one rule."],"imgs":["adidas-01-two-bricks.webp","adidas-02-first-touch.webp","adidas-03-captain.webp","adidas-04-one-short.webp","adidas-05-alley-map.webp","adidas-06-week-one.webp","adidas-main.jpg"],"poster":"adidas-01-two-bricks.webp","pos":"50% 50%"},{"t":"Table Talk","m":"El Horreya · spec identity","p":"Someone asks for a spare chair. Three hours later, two tables have made plans for tomorrow. A fictional exchange becomes a six-part newspaper, an A3 wall edition and two pairs of coasters.","cues":[["Is this chair taken?","الكرسي ده معاكم؟"],["No. But you’re with us now.","لأ، بس إنت معانا."]],"next":["At the café","Give neighbouring tables opposite halves of a conversation. Print a new edition from stories shared with permission."],"imgs":["horreya-01-front-page.webp","horreya-02-the-chair.webp","horreya-03-introductions.webp","horreya-04-the-correction.webp","horreya-05-overheard.webp","horreya-06-tomorrow.webp","horreya-07-table-talk-a3.webp","horreya-08-chair.webp","horreya-09-welcome.webp","horreya-10-tomorrow.webp","horreya-11-same-tables.webp","horreya-12-reverse.webp","horreya-main.jpg","horreya-logo.jpg"],"poster":"horreya-01-front-page.webp","pos":"50% 50%"},{"t":"From Floor to Fit","m":"Omar Effendi · spec collection","p":"Ask your mother about Omar Effendi. Then look down. A circular motif inspired by Downtown Cairo’s cement floors moves from a swatch onto a camp shirt, a jacket and a market tote.","cues":[["Ask your mother.","اسأل أمك."],["Look down. Dress up.","بص تحت رجلك. هتلاقي النقشة."]],"next":["Make the first sample","Test the repeat at full size on cotton and match the pocket print to the shirt. These garments are concepts."],"imgs":["effendi-01-ask-your-mother.webp","effendi-02-floor.webp","effendi-03-repeat.webp","effendi-04-camp-shirt.webp","effendi-05-work-jacket.webp","effendi-06-market-tote.webp","effendi-main.jpg","effendi-logo.jpg","effendi-bag.jpg"],"poster":"effendi-04-camp-shirt.webp","pos":"50% 50%"},{"t":"Who Showed Up?","m":"Forus · spec social campaign","p":"When help arrives, who calls the shots? This five-part story follows a plan in Bangladesh for local groups to lead disaster response. The numbers describe pilot districts, not people reached.","cues":[["Who makes the call?","مين صاحب القرار؟"],["Start with what happened.","قبل الكلام، شوف اللي حصل."]],"next":["Member stories","Invite a local group to share a documented decision in its own language, with permission."],"imgs":["forus-01-question.webp","forus-02-the-answer.webp","forus-03-the-evidence.webp","forus-04-the-roles.webp","forus-05-your-story.webp"],"poster":"forus-01-question.webp","pos":"50% 50%"}];
   var g=document.getElementById('reels');
   g.innerHTML=work.map(function(w,i){
     return '<button class="reel" type="button" data-i="'+i+'"><div class="frame"><img loading="lazy" src="'+I+w.poster+'" alt="'+w.t+' poster" style="object-position:'+w.pos+'"><span class="no">REEL 0'+(i+1)+'</span></div><h3>'+w.t+'</h3><small>'+w.m+'</small><em>ENTER ▸</em></button>';
   }).join('');
   var room=document.getElementById('room'),S=document.getElementById('roomS'),last;
-  function open(i){var w=work[i];last=document.activeElement;
+  let prev=document.getElementById('prev'),next=document.getElementById('next'),at=0,total=0;
+function status(){document.getElementById('count').textContent=(at+1)+' / '+total;prev.disabled=at===0;next.disabled=at>=total-1}
+function go(d){at=Math.max(0,Math.min(total-1,at+d));S.scrollLeft=at*S.clientWidth;status()}
+prev.onclick=()=>go(-1);next.onclick=()=>go(1);S.onscroll=()=>{if(S.clientWidth){at=Math.round(S.scrollLeft/S.clientWidth);status()}}
+document.addEventListener('keydown',e=>{if(!room.classList.contains('on'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}})
+function open(i){var w=work[i];at=0;total=w.imgs.length;last=document.activeElement;
     document.getElementById('roomT').textContent=w.t;document.getElementById('roomM').textContent=w.m;document.getElementById('roomP').textContent=w.p;
     document.getElementById('roomC').innerHTML=w.cues.map(function(c){return '<div class="cue"><b>'+c[0]+'</b><span dir="rtl" lang="ar">'+c[1]+'</span></div>'}).join('');
-    document.getElementById('roomN').innerHTML='<small>NEXT CHAPTER · PROPOSED</small><b>'+w.next[0]+'.</b> '+w.next[1];
-    S.innerHTML=w.imgs.map(function(f){return '<img src="'+I+f+'" alt="'+w.t+'">'}).join('');S.scrollLeft=0;
-    room.classList.add('on');document.body.style.overflow='hidden';document.getElementById('roomX').focus();}
+    document.getElementById('roomN').innerHTML='<small>NEXT CHAPTER · PROPOSED</small><b>'+w.next[0]+'.</b> '+w.next[1]+(i===3?'<br><a target="_blank" rel="noopener" href="https://drr.forus-international.org/en/case-study-2-bangladesh-responding-to-everyday-disasters">Source · Forus Bangladesh case study</a>':'<br><small>AI-assisted concept imagery</small>');
+    S.innerHTML=w.imgs.map(function(f,k){return '<img src="'+I+f+'"'+(k>1?' loading="lazy"':'')+' decoding="async" alt="'+w.t+' — '+f.split('.')[0].replace(/-/g,' ')+'">'}).join('');S.scrollLeft=0;
+    room.classList.add('on');document.body.style.overflow='hidden';document.getElementById('roomX').focus();go(0);}
   function close(){room.classList.remove('on');document.body.style.overflow='';if(last)last.focus();}
   g.addEventListener('click',function(e){var b=e.target.closest('.reel');if(b)open(+b.dataset.i)});
   document.getElementById('roomX').addEventListener('click',close);
