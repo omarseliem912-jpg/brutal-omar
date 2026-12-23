@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Omar Seliem: creative work, campaigns and business development. Cairo, Egypt.">
-<title>Cinema Omar</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Lalezar&family=Limelight&family=Special+Elite&display=swap">
+<meta name="description" content="Omar Seliem: Art Direction &amp; Creative Concepts. Cairo, Egypt.">
+<title>Cinema Omar • Omar Seliem</title>
+<link rel="stylesheet" href="local.css">
 <style>
 :root{
   --paper:#EFE3C8; --paper2:#E4D3AC; --cream:#F7EEDB;
@@ -205,7 +205,7 @@ a{color:inherit}
 .line{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dotted var(--ink)}
 .line small{font-family:var(--f-cond);letter-spacing:.16em;font-size:.78rem}
 .line span{overflow-wrap:anywhere;font-size:1rem}
-.line a{text-decoration:none;border-bottom:1px solid}
+.line a{text-decoration:none;border-bottom:1px solid;overflow-wrap:anywhere}
 .copy{font-family:var(--f-cond);letter-spacing:.12em;font-size:.72rem;background:var(--ink);color:var(--yellow);border:0;padding:6px 10px;cursor:pointer}
 .t-stub{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 10px;text-align:center;gap:14px}
 .t-stub b{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--f-cond);font-weight:400;font-size:2rem;letter-spacing:.14em}
@@ -263,8 +263,8 @@ a{color:inherit}
 .room p.next b{color:var(--paper);font-weight:600}
 @media (max-width:700px){.room .bar{max-height:52vh;overflow:auto}}
 .room .x{flex:none;background:var(--red);color:var(--cream);border:0;font-family:var(--f-cond);letter-spacing:.14em;font-size:.85rem;padding:10px 16px;cursor:pointer}
-.strip{flex:1;display:flex;gap:22px;align-items:center;overflow-x:auto;padding:24px max(18px,4vw);scroll-snap-type:x mandatory}
-.strip img{height:min(64vh,720px);width:auto;flex:none;scroll-snap-align:center;box-shadow:0 0 0 1px rgba(239,227,200,.2),0 20px 50px rgba(0,0,0,.6)}
+.room .strip{flex:1;display:flex;gap:22px;align-items:center;overflow-x:auto;padding:24px max(18px,4vw);scroll-snap-type:x mandatory}
+.room .strip img{height:min(64vh,720px);width:auto;flex:none;scroll-snap-align:center;box-shadow:0 0 0 1px rgba(239,227,200,.2),0 20px 50px rgba(0,0,0,.6)}
 .room .hint{text-align:center;font-family:var(--f-cond);letter-spacing:.16em;font-size:.72rem;color:var(--paper2);padding:0 0 18px}
 @media (max-width:960px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.reel,.reel:nth-child(4){grid-column:auto}.reel:nth-child(5){grid-column:1/-1;max-width:calc(50% - 12px);justify-self:center}}
 @media (min-width:901px){
@@ -295,6 +295,7 @@ a{color:inherit}
   .line small{grid-column:1/-1}
   .stamp{top:-26px;right:-4px}
 }
+@media (max-width:375px){.line a{font-size:3.8vw}}
 @media (max-width:420px){.laurels{grid-template-columns:minmax(0,1fr)}.back{font-size:2.75cqw;gap:1.6cqw;line-height:1.38}.cast li{padding:.4cqw 1.6cqw}}
 @media (prefers-reduced-motion:reduce){
   .leader{display:none}
@@ -315,15 +316,31 @@ a{color:inherit}
 .hint button{cursor:pointer;color:var(--ink);background:var(--bulb);font:18px var(--f-cond);padding:6px 16px;border:none}
 .hint button:disabled{opacity:.35}.room a{color:var(--bulb)}.room p{line-height:1.38}
 @media(max-width:900px){.room .bar{max-height:32dvh;overflow:auto;padding:12px 15px}.room.on{height:100dvh}.room .bar .x{position:sticky;top:0}.room .bar h3{font-size:24px}.room .bar p{font-size:14px}.room .cues{display:none}.room .hint{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
-</style></head>
-<body>
+</style><style>
+#screening{position:fixed;inset:0;z-index:99999;background:#100f10;color:#ffebc5;display:grid;place-items:center;transition:opacity .35s}
+#screening[hidden],#screening [hidden]{display:none!important}
+#portfolio[inert]{visibility:hidden}
+html:has(#portfolio[inert]),body:has(#portfolio[inert]){overflow:hidden}
+#film,#feature{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+#leader{display:grid;animation:none;cursor:default}
+#leader:not(.start) .ring{visibility:hidden}
+#leader:not(.start) .ring *{animation:none}
+#screening button{position:absolute;z-index:3000;background:#151517e6;color:#ffebc5;font:16px var(--f-cond);letter-spacing:.06em;text-transform:uppercase;border:1px solid #ffebc588;cursor:pointer;padding:10px 16px;border-radius:40px}
+#sound{right:14px;top:max(14px,env(safe-area-inset-top))}
+#resume{top:50%;left:50%;transform:translate(-50%,-50%)}
+@media(prefers-reduced-motion:reduce){#leader .sweep{display:none}#screening{transition:none}}
+</style><style>.opening #portfolio{visibility:hidden}.opening body{background:#141110}.opening #screening[hidden]{display:grid!important}#backup{bottom:12%;left:50%;transform:translateX(-50%)}</style></head>
+<body><script>document.documentElement.classList.add('opening');</script>
 
 <!-- FILM LEADER -->
-<div class="leader" id="leader" aria-hidden="true">
+<div id="screening" hidden><div id="film"><video id="feature" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture aria-label="El Mahatta El Gaya, a short with on-screen English subtitles" poster="still.jpg" src="El-Mahatta-El-Gaya.mp4"></video></div><div class="leader" id="leader" aria-hidden="true">
   <div class="ring"><span class="sweep"></span><span class="n n3">3</span><span class="n n2">2</span><span class="n n1">1</span></div>
   <p>CINEMA OMAR · <span dir="rtl" lang="ar">سينما عمر</span></p>
 </div>
 
+<button id="sound" type="button" hidden>Sound on</button>
+<button id="backup" hidden>Open portfolio if playback fails</button><button id="resume" type="button" hidden>Play film ▸</button>
+</div><div id="portfolio">
 <!-- MARQUEE -->
 <header class="marquee">
   <div class="wrap">
@@ -346,16 +363,11 @@ a{color:inherit}
       <p class="ribbon"><span dir="rtl" lang="ar">لأول مرة على الشاشة</span> — for the first time on screen, made in Cairo</p>
       <h1 class="name-ar" dir="rtl" lang="ar">البورتفوليو</h1>
       <p class="strongest"><span dir="rtl" lang="ar">في أقوى أدواره</span><small>IN HIS STRONGEST ROLES</small></p>
-      <ul class="roles">
-        <li>Campaigns</li><li>Brand Identity</li><li>Art Direction</li><li>Social Content</li><li>Business Development</li>
-      </ul>
-      <p class="billing">
-        Omar Seliem <em>in</em> a Cairo story <em>· ideas &amp; art direction by</em> Omar Seliem <em>· spec concepts for</em> Adidas, El Horreya, Omar Effendi &amp; Forus
-        <em>· by day, business development at</em> Kennah Stays <em>· educated at</em> Cairo University <em>· now booking</em> creative roles
-      </p>
+      <ul class="roles" id="hero-roles"><li>Art Direction</li><li>Creative Concepts</li></ul>
+      <p class="billing" id="hero-line">I’m Omar Seliem, a 9-to-5 guy from Cairo who spends an unreasonable amount of time thinking about ads nobody asked him to make.</p>
       <div class="cta">
-        <a class="btn" href="#late" data-hall="1">See the work ↓</a>
-        <a class="btn alt" href="#nine" data-hall="2">The 9 to 5 →</a>
+        <a class="btn" id="hero-cta" href="#late" data-hall="1">See the work ↓</a>
+        
       </div>
     </div>
   </div>
@@ -372,6 +384,7 @@ a{color:inherit}
 </nav>
 <div id="hall1">
 <!-- MIDNIGHT SCREENING -->
+
 <section class="late" id="late">
   <div class="wrap">
     <div class="head">
@@ -379,7 +392,7 @@ a{color:inherit}
       <b>MIDNIGHT SCREENING</b>
       <p>The work I make after hours. Four independent concepts, three rooted in Cairo. Pick a poster to step into the projection room.</p>
     </div>
-    <div class="reels" id="reels"></div>
+    <div class="reels" id="reels"><noscript><p>Open in a browser with JavaScript for the full screening.</p><video playsinline controls style="width:100%" poster="still.jpg" src="El-Mahatta-El-Gaya.mp4"></video><img alt="Project poster" style="width:100%" src="work/img/adidas-01-two-bricks.webp"><img alt="Project poster" style="width:100%" src="work/img/horreya-01-front-page.webp"><img alt="Project poster" style="width:100%" src="work/img/effendi-04-camp-shirt.webp"><img alt="Project poster" style="width:100%" src="work/img/forus-01-question.webp"></noscript></div>
   </div>
 </section>
 <div class="room" id="room" role="dialog" aria-modal="true" aria-labelledby="roomT">
@@ -468,9 +481,9 @@ a{color:inherit}
     <div class="ticket">
       <div class="t-main">
         <div class="t-top"><b>ADMIT ONE</b><span dir="rtl" lang="ar">تذكرة دخول</span></div>
-        <p>Box office is open for creative, content and client roles. Cairo-based, happy on-site or remote.</p>
+        <p id="ticket-identity">Omar Seliem · Art Direction &amp; Creative Concepts · Cairo</p>
         <div class="lines">
-          <div class="line"><small>EMAIL</small><span id="v-mail">hello.othershift@gmail.com</span><button class="copy" data-copy="v-mail" type="button">COPY</button></div>
+          <div class="line"><small>EMAIL</small><a style="color:inherit" href="mailto:hello.othershift@gmail.com" id="v-mail">hello.othershift@gmail.com</a><button class="copy" data-copy="v-mail" type="button">COPY</button></div>
         </div>
       </div>
       <div class="t-stub">
@@ -489,16 +502,42 @@ a{color:inherit}
     <b>THE END</b>
     <small>© 2026 OMAR SELIEM · <span lang="ar" dir="rtl" style="font-size:1.2em">سينما عمر — جميع الحقوق محفوظة</span></small>
   </div>
-</footer>
+</footer></div>
 
 <script>
 (function(){
-  // Leader: click to skip
-  var leader=document.getElementById('leader');
-  if(leader){leader.addEventListener('click',function(){leader.classList.add('gone')});
-    setTimeout(function(){leader.classList.add('gone')},2700);}
-
-  // Film strip text
+  (function(){const screen=document.querySelector('#screening'),lead=document.querySelector('#leader'),v=document.querySelector('#feature'),sound=document.querySelector('#sound'),resume=document.querySelector('#resume'),portfolio=document.querySelector('#portfolio');
+ let active=false,done=false,watchdog;
+ const backup=document.querySelector('#backup');
+ screen.hidden=false;portfolio.inert=true;
+ backup.onclick=finish;
+ function check(){clearTimeout(watchdog);watchdog=setTimeout(()=>{if(active&&!done){interrupted();backup.hidden=false}},8500)}
+ v.addEventListener('timeupdate',()=>{if(active&&!done&&!v.paused){backup.hidden=true;resume.hidden=true;check()}});
+ 
+ function finish(){
+  if(done)return;done=true;active=false;clearTimeout(watchdog);v.pause();document.documentElement.classList.remove('opening');portfolio.removeAttribute('inert');
+  screen.style.opacity='0';screen.inert=true;
+  if(!location.hash||location.hash==='#film')window.scrollTo(0,0);
+  else{const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView()}
+  setTimeout(()=>{screen.hidden=true;if(document.querySelector('.room.on'))document.querySelector('#roomX').focus()},370)
+ }
+ function interrupted(){
+  if(!active||done||v.ended)return;
+  resume.hidden=false;resume.textContent=v.error?'Retry film ▸':'Play film ▸';
+ }
+ function play(){check();resume.hidden=true;try{const pr=v.play();if(pr)pr.catch(interrupted)}catch(e){interrupted()}}
+ resume.onclick=()=>{if(v.error)v.load();play()};
+ sound.onclick=()=>{v.muted=!v.muted;sound.textContent=v.muted?'Sound on':'Mute';if(v.paused)play()};
+ v.addEventListener('ended',finish);
+ v.addEventListener('playing',()=>resume.hidden=true);
+ v.addEventListener('pause',interrupted);
+ v.addEventListener('error',interrupted);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active&&v.paused&&!v.ended)play()});
+ document.addEventListener('DOMContentLoaded',()=>{
+  lead.classList.add('start');
+  setTimeout(()=>{lead.hidden=true;sound.hidden=false;active=true;v.muted=true;play()},2100)
+ },{once:true});
+})();// Film strip text
   var s='★ NOW SHOWING ★ CINEMA OMAR ★ سينما عمر ★ CAIRO 2026 ★ MADE IN CAIRO ';
   document.getElementById('stripText').textContent=(s+s+s+s+s+s);
 
@@ -525,7 +564,7 @@ a{color:inherit}
     {k:'door',l:'l2',c:['#C8261E','#F2B705','#FFF4DC','#1B1410'],ar:'الشريك',en:'THE PARTNER',gAr:'دراما',gEn:'DRAMA',
      tag:'A deal drama: find the owner, close the partnership, split the revenue.',
      bill:'Omar Seliem in The Partner · a Kennah Stays production · leads, pitches &amp; negotiations by Omar Seliem · filmed on location in Cairo &amp; the Red Sea',
-     title:'Kennah Stays — Business Development',meta:'Kennah Stays · Cairo · Sept 2026 — now showing',
+     title:'Kennah Stays — Business Development Executive',meta:'Kennah Stays · Cairo · Sept 2026 — now showing',
      plot:'I bring property owners into revenue-share partnerships: they hand their units to Kennah, we run them and generate the revenue, and both sides split it. I generate the leads, pitch the model and negotiate the deals through to a signed partnership, including a 15-key resort portfolio pitch for Orascom Development in Makadi Heights.',
      cast:['Lead generation','Owner outreach','Negotiation','Partnership deals','Pitch decks','Proposals'],
      boxL:'Box office',box:[['15 keys','resort pitch, Orascom'],['Rev-share','owner partnership model']]},
@@ -636,26 +675,30 @@ a{color:inherit}
 
 <script>
 (function(){
-  var I='work/img/';
+  var I='work/img/',paths=['two-bricks','table-talk','from-floor-to-fit','who-showed-up'];
   var work=[{"t":"Two Bricks","m":"Adidas Egypt · spec campaign","p":"The goalposts are two bricks. The captain owns the ball. A Cairo street game gets a poster series, an illustrated pitch diagram and a matchday story.","cues":[["Two bricks. Your move.","طوبتين والباقي عليك"],["One player short.","إحنا ناقصين واحد"]],"next":["Matchday","Ask local players to nominate their street and tell the story behind one rule."],"imgs":["adidas-01-two-bricks.webp","adidas-02-first-touch.webp","adidas-03-captain.webp","adidas-04-one-short.webp","adidas-05-alley-map.webp","adidas-06-week-one.webp","adidas-main.jpg"],"poster":"adidas-01-two-bricks.webp","pos":"50% 50%"},{"t":"Table Talk","m":"El Horreya · spec identity","p":"Someone asks for a spare chair. Three hours later, two tables have made plans for tomorrow. A fictional exchange becomes a six-part newspaper, an A3 wall edition and two pairs of coasters.","cues":[["Is this chair taken?","الكرسي ده معاكم؟"],["No. But you’re with us now.","لأ، بس إنت معانا."]],"next":["At the café","Give neighbouring tables opposite halves of a conversation. Print a new edition from stories shared with permission."],"imgs":["horreya-01-front-page.webp","horreya-02-the-chair.webp","horreya-03-introductions.webp","horreya-04-the-correction.webp","horreya-05-overheard.webp","horreya-06-tomorrow.webp","horreya-07-table-talk-a3.webp","horreya-08-chair.webp","horreya-09-welcome.webp","horreya-10-tomorrow.webp","horreya-11-same-tables.webp","horreya-12-reverse.webp","horreya-main.jpg","horreya-logo.jpg"],"poster":"horreya-01-front-page.webp","pos":"50% 50%"},{"t":"From Floor to Fit","m":"Omar Effendi · spec collection","p":"Ask your mother about Omar Effendi. Then look down. A circular motif inspired by Downtown Cairo’s cement floors moves from a swatch onto a camp shirt, a jacket and a market tote.","cues":[["Ask your mother.","اسأل أمك."],["Look down. Dress up.","بص تحت رجلك. هتلاقي النقشة."]],"next":["Make the first sample","Test the repeat at full size on cotton and match the pocket print to the shirt. These garments are concepts."],"imgs":["effendi-01-ask-your-mother.webp","effendi-02-floor.webp","effendi-03-repeat.webp","effendi-04-camp-shirt.webp","effendi-05-work-jacket.webp","effendi-06-market-tote.webp","effendi-main.jpg","effendi-logo.jpg","effendi-bag.jpg"],"poster":"effendi-04-camp-shirt.webp","pos":"50% 50%"},{"t":"Who Showed Up?","m":"Forus · spec social campaign","p":"When help arrives, who calls the shots? This five-part story follows a plan in Bangladesh for local groups to lead disaster response. The numbers describe pilot districts, not people reached.","cues":[["Who makes the call?","مين صاحب القرار؟"],["Start with what happened.","قبل الكلام، شوف اللي حصل."]],"next":["Member stories","Invite a local group to share a documented decision in its own language, with permission."],"imgs":["forus-01-question.webp","forus-02-the-answer.webp","forus-03-the-evidence.webp","forus-04-the-roles.webp","forus-05-your-story.webp"],"poster":"forus-01-question.webp","pos":"50% 50%"}];
   var g=document.getElementById('reels');
   g.innerHTML=work.map(function(w,i){
     return '<button class="reel" type="button" data-i="'+i+'"><div class="frame"><img loading="lazy" src="'+I+w.poster+'" alt="'+w.t+' poster" style="object-position:'+w.pos+'"><span class="no">REEL 0'+(i+1)+'</span></div><h3>'+w.t+'</h3><small>'+w.m+'</small><em>ENTER ▸</em></button>';
   }).join('');
   var room=document.getElementById('room'),S=document.getElementById('roomS'),last;
-  let prev=document.getElementById('prev'),next=document.getElementById('next'),at=0,total=0;
+  let prev=document.getElementById('prev'),next=document.getElementById('next'),at=0,total=0,shown=-1;
 function status(){document.getElementById('count').textContent=(at+1)+' / '+total;prev.disabled=at===0;next.disabled=at>=total-1}
 function go(d){at=Math.max(0,Math.min(total-1,at+d));S.scrollLeft=at*S.clientWidth;status()}
 prev.onclick=()=>go(-1);next.onclick=()=>go(1);S.onscroll=()=>{if(S.clientWidth){at=Math.round(S.scrollLeft/S.clientWidth);status()}}
 document.addEventListener('keydown',e=>{if(!room.classList.contains('on'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}})
-function open(i){var w=work[i];at=0;total=w.imgs.length;last=document.activeElement;
+function open(i){var w=work[i];history.replaceState({hall:1},'','#'+paths[i]);shown=i;at=0;total=w.imgs.length;last=document.activeElement;
     document.getElementById('roomT').textContent=w.t;document.getElementById('roomM').textContent=w.m;document.getElementById('roomP').textContent=w.p;
+if(location.protocol.startsWith('http')){let a=document.createElement('a');a.href='#'+paths[i];a.textContent='Copy project link';a.onclick=async function(e){e.preventDefault();try{await navigator.clipboard.writeText(location.href);a.textContent='Copied'}catch{prompt('Project link',location.href)}};document.getElementById('roomM').append(' · ',a)}
     document.getElementById('roomC').innerHTML=w.cues.map(function(c){return '<div class="cue"><b>'+c[0]+'</b><span dir="rtl" lang="ar">'+c[1]+'</span></div>'}).join('');
     document.getElementById('roomN').innerHTML='<small>NEXT CHAPTER · PROPOSED</small><b>'+w.next[0]+'.</b> '+w.next[1]+(i===3?'<br><a target="_blank" rel="noopener" href="https://drr.forus-international.org/en/case-study-2-bangladesh-responding-to-everyday-disasters">Source · Forus Bangladesh case study</a>':'<br><small>AI-assisted concept imagery</small>');
-    S.innerHTML=w.imgs.map(function(f,k){return '<img src="'+I+f+'"'+(k>1?' loading="lazy"':'')+' decoding="async" alt="'+w.t+' — '+f.split('.')[0].replace(/-/g,' ')+'">'}).join('');S.scrollLeft=0;
+    S.innerHTML=w.imgs.map(function(f,k){return '<img src="'+I+f+'"'+''+' decoding="async" alt="'+w.t+' — '+f.split('.')[0].replace(/-/g,' ')+'">'}).join('');S.scrollLeft=0;
     room.classList.add('on');document.body.style.overflow='hidden';document.getElementById('roomX').focus();go(0);}
-  function close(){room.classList.remove('on');document.body.style.overflow='';if(last)last.focus();}
-  g.addEventListener('click',function(e){var b=e.target.closest('.reel');if(b)open(+b.dataset.i)});
+  function hide(){room.classList.remove('on');document.body.style.overflow='';shown=-1}
+  function close(){history.replaceState({hall:1},'','#late');hide();if(last && last!==document.body)last.focus();else g.scrollIntoView();}
+  function route(){var i=paths.indexOf(location.hash.slice(1));if(i>-1){if(i!==shown)open(i)}else if(shown>-1)hide()}
+  route();addEventListener('popstate',route);addEventListener('hashchange',route);
+g.addEventListener('click',function(e){var b=e.target.closest('.reel');if(b)open(+b.dataset.i)});
   document.getElementById('roomX').addEventListener('click',close);
   room.addEventListener('click',function(e){if(e.target===room||e.target===S)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&room.classList.contains('on'))close()});
@@ -664,12 +707,35 @@ function open(i){var w=work[i];at=0;total=w.imgs.length;last=document.activeElem
 <script>
 (function(){
   var h1=document.getElementById('hall1'),h2=document.getElementById('hall2'),bar=document.getElementById('halls');
-  function go(n,scroll){h1.hidden=n!==1;h2.hidden=n!==2;
+  var who=document.getElementById('ticket-identity'),mail=document.getElementById('v-mail');
+  var roles=document.getElementById('hero-roles'),line=document.getElementById('hero-line'),cta=document.getElementById('hero-cta');
+  // The hero poster and the Box Office ticket follow the active hall
+  var ticket={
+    1:{who:'Omar Seliem · Art Direction & Creative Concepts · Cairo',mail:'hello.othershift@gmail.com',
+      roles:['Art Direction','Creative Concepts'],line:line.textContent,cta:'See the work ↓',href:'#late'},
+    2:{who:'Omar Seliem · Business Development Executive · Cairo',mail:'o.seliem@outlook.com',
+      roles:['Lead Generation','Pitching','Negotiation'],line:'I’m Omar Seliem. By day, I find the owner, make the pitch and close the deal. The ads wait until 6.',cta:'See the day job ↓',href:'#nine'}
+  };
+  var hashHall={'#late':1,'#two-bricks':1,'#table-talk':1,'#from-floor-to-fit':1,'#who-showed-up':1,'#nine':2,'#showing':2,'#credits':2,'#awards':2};
+  var hall=0; // the active hall, set only by go()
+  function go(n,scroll){hall=n;h1.hidden=n!==1;h2.hidden=n!==2;
     [].forEach.call(document.querySelectorAll('.hall'),function(b){var on=+b.dataset.hall===n;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+    who.textContent=ticket[n].who;mail.textContent=ticket[n].mail;mail.href='mailto:'+ticket[n].mail;
+    roles.innerHTML=ticket[n].roles.map(function(x){return '<li>'+x+'</li>'}).join('');line.textContent=ticket[n].line;
+    cta.textContent=ticket[n].cta;cta.setAttribute('href',ticket[n].href);cta.dataset.hall=n;
     if(scroll)bar.scrollIntoView({behavior:'smooth'});}
-  document.addEventListener('click',function(e){var a=e.target.closest('[data-hall]');if(!a)return;e.preventDefault();go(+a.dataset.hall,true);
-    history.replaceState(null,'',a.dataset.hall==='2'?'#nine':'#late');});
-  if(location.hash==='#nine'||location.hash==='#showing'||location.hash==='#credits'||location.hash==='#awards')go(2,false);
+  // Links that belong to no hall (#tickets, #top) keep the hall saved with that history entry
+  function sync(){
+    var saved=history.state&&history.state.hall,was=hall,n=hashHall[location.hash]||saved||hall||1;
+    if(n!==hall)go(n,false);
+    if(saved!==n)try{history.replaceState({hall:n},'')}catch(e){}
+    if(was&&was!==n){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+  }
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-hall]');if(!a)return;e.preventDefault();
+    var n=+a.dataset.hall,hash=n===2?'#nine':'#late';go(n,true);
+    try{history[location.hash===hash?'replaceState':'pushState']({hall:n},'',hash)}catch(e){}});
+  addEventListener('popstate',sync);addEventListener('hashchange',sync);
+  sync();
 })();
 </script>
 </body>
